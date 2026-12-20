@@ -219,43 +219,12 @@
     animation: float-shadow 4s ease-in-out infinite alternate;
   }
 
-  /* ---------- Sphère chiffrée ---------- */
-  .cipher {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    line-height: 22px;
-    white-space: nowrap;
-    -webkit-mask-image: radial-gradient(
-      circle closest-side,
-      #000 52%,
-      rgb(0 0 0 / 0.5) 78%,
-      transparent 100%
-    );
-    mask-image: radial-gradient(
-      circle closest-side,
-      #000 52%,
-      rgb(0 0 0 / 0.5) 78%,
-      transparent 100%
-    );
-  }
-  @media (min-width: 700px) {
-    .cipher {
-      font-size: 21px;
-      line-height: 34px;
-    }
-  }
-  .cipher-hi {
-    color: #b4beff;
-    text-shadow:
-      0 0 10px rgb(129 140 248 / 0.95),
-      0 0 24px rgb(139 92 246 / 0.6);
-  }
-  .cipher-mid {
-    color: rgb(165 180 252 / 0.62);
-    text-shadow: 0 0 8px rgb(129 140 248 / 0.35);
-  }
-  .cipher-lo {
-    color: rgb(165 180 252 / 0.28);
+  /* ---------- Sphère chiffrée (vidéo) ---------- */
+  /* Le fond sombre de la vidéo disparaît en mode « screen » ; le masque efface ses bords. */
+  .encryption-video {
+    mix-blend-mode: screen;
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
   }
 
   .starfield {

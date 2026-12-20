@@ -60,6 +60,7 @@ puis implémentez l’interface `RateLimiter` avec `Ratelimit.slidingWindow(5, "
 | Parcours (profil + frise)                                                             | `content/timeline.ts` — photo dans `public/brian.jpg`                                                  |
 | Questionnaire : étapes, questions, options, champs, budgets, messages                 | `content/brief.ts`                                                                                     |
 | Mentions légales                                                                      | `app/mentions-legales/page.tsx`                                                                        |
+| Section Sécurité : cadenas et sphère chiffrée                                         | `public/LockTop.png`, `public/LockMain.png`, `public/encryption.webm`                                  |
 | Couleurs, effets (gloss, glass, grain…)                                               | `app/globals.css`                                                                                      |
 | Logo, dégradé, grain                                                                  | `public/solvix-mark.svg` (+ `components/ui/SolvixMark.tsx`), `public/gradient.jpg`, `public/grain.png` |
 
