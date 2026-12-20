@@ -9,7 +9,7 @@ export const site = {
   description:
     "Solvix conçoit, code et fait grandir votre SaaS : applications web sur-mesure, MVP, cloud & DevOps et sécurité by design, pour startups et PME, depuis Lyon.",
   email: "[VOTRE EMAIL]",
-  linkedin: "[LIEN LINKEDIN]",
+  linkedin: "https://www.linkedin.com/in/brian-sanchis-641201206/",
   github: "[LIEN GITHUB]",
   responseDelay: "[DÉLAI DE RÉPONSE]",
 } as const;
@@ -20,6 +20,7 @@ export const nav = [
   { label: "Méthode", href: "/#methode" },
   { label: "Projets", href: "/#projets" },
   { label: "Stack", href: "/#stack" },
+  { label: "Parcours", href: "/#parcours" },
 ] as const;
 
 export const cta = {

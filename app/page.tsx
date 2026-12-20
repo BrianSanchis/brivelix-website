@@ -2,6 +2,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Contact } from "@/components/home/Contact";
 import { Hero } from "@/components/home/Hero";
+import { Parcours } from "@/components/home/Parcours";
 import { Method } from "@/components/home/Method";
 import { Projects } from "@/components/home/Projects";
 import { Security } from "@/components/home/Security";
@@ -19,6 +20,7 @@ export default function HomePage() {
         <Method />
         <Projects />
         <Stack />
+        <Parcours />
         <Contact />
       </main>
       <Footer />
