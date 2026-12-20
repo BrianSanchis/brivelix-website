@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/mentions-legales" },
 };
 
-const sections = [
+const sections: { id?: string; title: string; body: string }[] = [
   {
     title: "Éditeur du site",
     body: "[RAISON SOCIALE] — [FORME JURIDIQUE] au capital de [CAPITAL] €. Siège social : [ADRESSE], Lyon. RCS : [NUMÉRO RCS]. SIRET : [SIRET]. TVA intracommunautaire : [NUMÉRO TVA].",
@@ -20,7 +20,8 @@ const sections = [
     body: "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — vercel.com",
   },
   {
-    title: "Données personnelles",
+    id: "donnees-personnelles",
+    title: "Données personnelles et confidentialité",
     body: "Les informations transmises via le questionnaire « Démarrer un projet » sont utilisées uniquement pour répondre à votre demande et ne sont jamais cédées à des tiers. Conformément au RGPD, vous disposez d’un droit d’accès, de rectification et de suppression de vos données : écrivez-nous à l’adresse ci-dessus. [DURÉE DE CONSERVATION À PRÉCISER]",
   },
   {
@@ -44,7 +45,7 @@ export default function LegalPage() {
         </h1>
         <div className="mt-10 space-y-8">
           {sections.map((s) => (
-            <section key={s.title}>
+            <section key={s.title} id={s.id} className="scroll-mt-28">
               <h2 className="font-mono text-xl font-bold">{s.title}</h2>
               <p className="text-muted mt-3 leading-relaxed">{s.body}</p>
             </section>

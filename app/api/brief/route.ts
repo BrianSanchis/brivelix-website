@@ -3,7 +3,7 @@ import { briefRequestSchema, MIN_FILL_TIME_MS } from "@/lib/brief-schema";
 import { sendBriefEmail } from "@/lib/email";
 import { getRateLimiter } from "@/lib/rate-limit";
 
-const MAX_BODY_BYTES = 16 * 1024;
+const MAX_BODY_BYTES = 32 * 1024;
 
 function clientIp(req: NextRequest): string {
   const forwarded = req.headers.get("x-forwarded-for");
@@ -48,14 +48,14 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const { brief, website, startedAt } = parsed.data;
+  const { answers, website, startedAt } = parsed.data;
 
   // Honeypot rempli ou envoi trop rapide : on fait semblant d’accepter (ne pas renseigner les bots).
   if (website !== "" || Date.now() - startedAt < MIN_FILL_TIME_MS) {
     return json({ ok: true }, 200);
   }
 
-  const result = await sendBriefEmail(brief);
+  const result = await sendBriefEmail(answers);
   if (!result.ok) return json({ error: "send_failed" }, 502);
 
   return json({ ok: true }, 200);
