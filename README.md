@@ -50,18 +50,18 @@ puis implémentez l’interface `RateLimiter` avec `Ratelimit.slidingWindow(5, "
 
 ## Où modifier quoi
 
-| Contenu                                                                               | Fichier                                                             |
-| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Textes généraux, nav, hero, sécurité, contact, email, liens sociaux, délai de réponse | `content/site.ts`                                                   |
-| Services                                                                              | `content/services.ts`                                               |
-| Méthode (4 étapes)                                                                    | `content/method.ts`                                                 |
-| Projets (cartes + captures)                                                           | `content/projects.ts` — captures dans `public/projects/…`           |
-| Stack                                                                                 | `content/stack.ts`                                                  |
-| Parcours (profil + frise)                                                             | `content/timeline.ts` — photo dans `public/brian.jpg`               |
-| Questionnaire : étapes, questions, options, champs, budgets, messages                 | `content/brief.ts`                                                  |
-| Mentions légales                                                                      | `app/mentions-legales/page.tsx`                                     |
-| Couleurs, effets (gloss, glass, grain…)                                               | `app/globals.css`                                                   |
-| Logo, dégradé, grain                                                                  | `public/solvix-mark.png`, `public/gradient.jpg`, `public/grain.png` |
+| Contenu                                                                               | Fichier                                                                                                |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Textes généraux, nav, hero, sécurité, contact, email, liens sociaux, délai de réponse | `content/site.ts`                                                                                      |
+| Services                                                                              | `content/services.ts`                                                                                  |
+| Méthode (4 étapes)                                                                    | `content/method.ts`                                                                                    |
+| Projets (cartes + captures)                                                           | `content/projects.ts` — captures dans `public/projects/…`                                              |
+| Stack                                                                                 | `content/stack.ts`                                                                                     |
+| Parcours (profil + frise)                                                             | `content/timeline.ts` — photo dans `public/brian.jpg`                                                  |
+| Questionnaire : étapes, questions, options, champs, budgets, messages                 | `content/brief.ts`                                                                                     |
+| Mentions légales                                                                      | `app/mentions-legales/page.tsx`                                                                        |
+| Couleurs, effets (gloss, glass, grain…)                                               | `app/globals.css`                                                                                      |
+| Logo, dégradé, grain                                                                  | `public/solvix-mark.svg` (+ `components/ui/SolvixMark.tsx`), `public/gradient.jpg`, `public/grain.png` |
 
 Le questionnaire est **piloté par la configuration** : ajouter une étape, un champ ou une option dans `content/brief.ts` met à jour automatiquement l’affichage, la validation (client et serveur), le récapitulatif et l’email. Gardez les `name` / `id` uniques.
 
@@ -87,6 +87,5 @@ Typographie française : utilisez ` ` (espace insécable) avant `? ! : ;` et l�
 - [ ] `content/timeline.ts` : **[DATES]** (Clayens NP, CPE Lyon)
 - [ ] `public/brian.jpg` : photo portrait 4/5 (sinon placeholder dégradé)
 - [ ] `app/mentions-legales/page.tsx` : **[RAISON SOCIALE]**, **[FORME JURIDIQUE]**, **[CAPITAL]**, **[ADRESSE]**, **[NUMÉRO RCS]**, **[SIRET]**, **[NUMÉRO TVA]**, **[NOM DU DIRECTEUR DE LA PUBLICATION]**, **[DURÉE DE CONSERVATION À PRÉCISER]**
-- [ ] Logo : remplacer `public/solvix-mark.png` (99 px) par une version haute définition ou un SVG pour un rendu net dans le hero
 - [ ] Variables Vercel : `RESEND_API_KEY`, `BRIEF_TO_EMAIL`, `BRIEF_FROM_EMAIL`, `NEXT_PUBLIC_SITE_URL`
 - [ ] (optionnel) Rate limiting partagé Upstash / Vercel KV
