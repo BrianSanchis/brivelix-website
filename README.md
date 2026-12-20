@@ -61,7 +61,7 @@ puis implémentez l’interface `RateLimiter` avec `Ratelimit.slidingWindow(5, "
 | Questionnaire : étapes, questions, options, champs, budgets, messages                 | `content/brief.ts`                                                  |
 | Mentions légales                                                                      | `app/mentions-legales/page.tsx`                                     |
 | Couleurs, effets (gloss, glass, grain…)                                               | `app/globals.css`                                                   |
-| Logo, dégradé, grain                                                                  | `public/solvix-mark.png`, `public/gradient.png`, `public/grain.png` |
+| Logo, dégradé, grain                                                                  | `public/solvix-mark.png`, `public/gradient.jpg`, `public/grain.png` |
 
 Le questionnaire est **piloté par la configuration** : ajouter une étape, un champ ou une option dans `content/brief.ts` met à jour automatiquement l’affichage, la validation (client et serveur), le récapitulatif et l’email. Gardez les `name` / `id` uniques.
 

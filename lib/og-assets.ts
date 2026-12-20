@@ -4,4 +4,4 @@ import { join } from "node:path";
 const read = (file: string) => readFile(join(process.cwd(), "public", file), "base64");
 
 export const logoSrc = `data:image/png;base64,${await read("solvix-mark.png")}`;
-export const gradientSrc = `data:image/png;base64,${await read("gradient.png")}`;
+export const gradientSrc = `data:image/jpeg;base64,${await read("gradient.jpg")}`;
