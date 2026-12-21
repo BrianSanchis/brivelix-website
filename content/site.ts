@@ -10,7 +10,7 @@ export const site = {
     "Brivelix conçoit, code et fait grandir votre SaaS : applications web sur-mesure, MVP, cloud & DevOps et sécurité by design, pour startups et PME, depuis Lyon.",
   email: "[VOTRE EMAIL]",
   linkedin: "https://www.linkedin.com/in/brian-sanchis-641201206/",
-  github: "[LIEN GITHUB]",
+  github: "https://github.com/BrianSanchis",
   responseDelay: "[DÉLAI DE RÉPONSE]",
 } as const;
 
