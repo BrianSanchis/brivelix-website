@@ -21,7 +21,7 @@ export function Footer() {
       <div className="container-site flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
         <Logo />
         <p className="text-sm text-white/70">
-          © <CurrentYear /> Brivelix · Développement SaaS · Lyon
+          © <CurrentYear /> {site.name} · {site.tagline}
         </p>
         <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
           {links.map((l) => (
@@ -34,6 +34,7 @@ export function Footer() {
                   className="inline-flex min-h-11 items-center text-white/80 hover:text-white"
                 >
                   {l.label}
+                  <span className="sr-only"> (nouvel onglet)</span>
                 </a>
               ) : (
                 <Link

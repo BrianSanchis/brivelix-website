@@ -3,9 +3,9 @@ import type { IconName } from "@/components/ui/Icons";
 /** Page « Notre approche sécurité » (/securite). */
 export const securityPage = {
   meta: {
-    title: "Notre approche sécurité",
+    title: "Sécurité de votre SaaS, hébergé en Europe",
     description:
-      "Secure by design, défense en profondeur, moindre privilège : comment Brivelix sécurise votre SaaS, de la conception à la production, avec un hébergement en Europe.",
+      "Secure by design, défense en profondeur, moindre privilège\u00A0: comment Brivelix, à Lyon, sécurise votre SaaS de la conception à la production.",
   },
   hero: {
     eyebrow: "Notre approche sécurité",
@@ -53,7 +53,7 @@ export const securityPage = {
         "Analyse SonarQube et quality gate",
         "Dépendances analysées (CVE connues)",
         "Détection de secrets dans le code",
-        "Revue de code systématique",
+        "Relecture de chaque modification",
       ],
     },
     {
@@ -114,7 +114,7 @@ export const securityPage = {
   },
   cta: {
     title: "Un projet sensible ?",
-    text: "Données de santé, données financières, exigences clients : parlons de vos contraintes dès le départ.",
-    button: "Démarrer le questionnaire",
+    text: "Données sensibles (finance, RH…), exigences clients\u00A0: parlons de vos contraintes dès le départ.",
+    button: "Démarrer un projet",
   },
 } as const;

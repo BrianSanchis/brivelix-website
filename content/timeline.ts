@@ -8,7 +8,7 @@ export const parcoursSection = {
 
 export const profile = {
   name: "Brian Sanchis",
-  role: "Fondateur · Développeur & ingénieur cybersécurité",
+  role: "Fondateur · Développeur, élève ingénieur en cybersécurité",
   /** Photo portrait (4/5) à déposer dans /public. Sans fichier : placeholder dégradé. */
   photo: "/brian.jpg",
   tags: ["Dev Java · C#", "Cybersécurité · SOC", "Infra & réseau", "Cloud & DevOps"],

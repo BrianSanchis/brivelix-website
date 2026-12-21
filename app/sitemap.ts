@@ -1,10 +1,9 @@
 import type { MetadataRoute } from "next";
+import { legal } from "@/content/legal";
 import { site } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/securite", "/demarrer", "/mentions-legales"].map((path) => ({
-    url: `${site.url}${path}`,
-    changeFrequency: "monthly",
-    priority: path === "" ? 1 : 0.6,
-  }));
+  // Les mentions légales n’y entrent qu’une fois complétées (voir content/legal.ts).
+  const paths = ["", "/securite", "/demarrer", ...(legal.ready ? ["/mentions-legales"] : [])];
+  return paths.map((path) => ({ url: `${site.url}${path}` }));
 }

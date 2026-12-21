@@ -33,7 +33,7 @@ export function Security() {
       <div className="relative mx-auto mt-6 flex h-[440px] max-w-[1280px] items-center justify-center overflow-hidden md:h-[720px]">
         <div
           aria-hidden
-          className="absolute top-1/2 left-1/2 size-[min(90vw,640px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.34),transparent_70%)] blur-2xl"
+          className="absolute top-1/2 left-1/2 size-[min(90vw,640px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.34),transparent_70%)] md:blur-2xl"
         />
         <EncryptionVideo />
         <div className="absolute inset-0 flex items-center justify-center">

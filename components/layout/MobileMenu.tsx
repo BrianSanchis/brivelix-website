@@ -78,7 +78,7 @@ export function MobileMenu() {
         ref={panelRef}
         id="mobile-menu"
         hidden={!open}
-        className="absolute inset-x-5 top-[calc(100%+12px)] rounded-[28px] border border-white/15 bg-[linear-gradient(160deg,rgba(46,28,92,0.94),rgba(14,9,32,0.96))] p-4 shadow-[0_30px_70px_rgba(0,0,0,0.5)] backdrop-blur-xl"
+        className="absolute inset-x-5 top-[calc(100%+12px)] max-h-[calc(100dvh-96px)] overflow-y-auto overscroll-contain rounded-[28px] border border-white/15 bg-[linear-gradient(160deg,rgba(46,28,92,0.94),rgba(14,9,32,0.96))] p-4 shadow-[0_30px_70px_rgba(0,0,0,0.5)] backdrop-blur-xl"
       >
         <nav aria-label="Navigation mobile">
           <ul className="flex flex-col">

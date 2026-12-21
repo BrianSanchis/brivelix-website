@@ -15,7 +15,7 @@ export function Pricing() {
         <p className="text-muted mt-5 max-w-2xl text-lg leading-relaxed">{pricingSection.text}</p>
       </SectionHeading>
 
-      <ul className="mt-12 grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-5">
+      <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {plans.map((plan) => (
           <li
             key={plan.title}
@@ -26,7 +26,7 @@ export function Pricing() {
             }`}
           >
             {plan.badge && (
-              <p className="mb-4 self-start rounded-full border border-white/30 bg-white/15 px-3 py-1 font-mono text-xs font-semibold">
+              <p className="mb-4 self-start rounded-full border border-white/30 bg-black/20 px-3 py-1 font-mono text-xs font-semibold">
                 {plan.badge}
               </p>
             )}
@@ -34,11 +34,15 @@ export function Pricing() {
             <p className={`mt-3 leading-relaxed ${plan.featured ? "text-white/90" : "text-muted"}`}>
               {plan.text}
             </p>
-            <p className="mt-5 font-mono text-[26px] font-extrabold whitespace-nowrap">
-              {plan.price}
-              <span className="ml-1.5 text-sm font-semibold text-white/75">
-                {plan.unit ? `${plan.unit} HT` : "HT"}
-              </span>
+            <p className="mt-5 flex flex-wrap items-baseline gap-x-1.5 font-mono text-[clamp(22px,2vw,26px)] font-extrabold">
+              <span className="whitespace-nowrap">{plan.price}</span>
+              {plan.unit && (
+                <span
+                  className={`text-sm font-semibold ${plan.featured ? "text-white/90" : "text-white/75"}`}
+                >
+                  {plan.unit}
+                </span>
+              )}
             </p>
             <ul className="mt-5 mb-7 space-y-2.5">
               {plan.features.map((f) => (
@@ -55,7 +59,7 @@ export function Pricing() {
             </ul>
             <Link
               href={plan.cta.href}
-              className={`btn gloss mt-auto w-full px-4 whitespace-nowrap ${
+              className={`btn gloss mt-auto w-full px-4 text-center ${
                 plan.featured ? "btn-white" : "btn-glass glass"
               }`}
             >

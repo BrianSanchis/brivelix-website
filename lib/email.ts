@@ -6,8 +6,15 @@ import { escapeHtml } from "./escape-html";
 
 export type SendResult = { ok: true } | { ok: false; error: string };
 
-function renderHtml(answers: Answers): string {
-  const sections = briefToSections(answers)
+/** Sections du brief, coordonnées du prospect en tête (dernière étape du questionnaire). */
+function emailSections(answers: Answers) {
+  const sections = briefToSections(answers);
+  const contact = sections.filter((s) => s.rows.some((r) => r.label.startsWith("E-mail")));
+  return [...contact, ...sections.filter((s) => !contact.includes(s))];
+}
+
+export function renderHtml(answers: Answers): string {
+  const sections = emailSections(answers)
     .map((section) => {
       const rows = section.rows
         .map(
@@ -21,8 +28,8 @@ function renderHtml(answers: Answers): string {
   return `<!doctype html><html lang="fr"><body style="font-family:Inter,Arial,sans-serif;color:#1a1a1a;max-width:680px;margin:0 auto;padding:16px"><h1 style="font-size:20px">Nouveau brief Brivelix</h1>${sections}<p style="margin-top:24px;color:#6b7280;font-size:12px">Consentement de recontact : accepté.</p></body></html>`;
 }
 
-function renderText(answers: Answers): string {
-  return briefToSections(answers)
+export function renderText(answers: Answers): string {
+  return emailSections(answers)
     .map((s) => `## ${s.title}\n` + s.rows.map((r) => `${r.label} : ${r.value}`).join("\n"))
     .join("\n\n");
 }

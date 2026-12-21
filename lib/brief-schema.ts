@@ -6,48 +6,22 @@ import {
   type ChoiceGroup,
   type Field,
 } from "@/content/brief";
+import { choiceError, fieldError } from "./brief-rules";
 
 /**
- * Schémas zod générés à partir de `content/brief.ts`, partagés entre le
- * navigateur (validation étape par étape) et la route API (validation finale).
+ * Schémas zod générés à partir de `content/brief.ts`, pour la validation finale
+ * côté serveur (route API). Le navigateur valide avec `brief-rules.ts`, sans zod,
+ * pour ne pas embarquer la bibliothèque : les règles sont les mêmes.
  */
 
-export type Answers = Record<string, string | string[]>;
-
-/** Délai minimal entre l’affichage du formulaire et l’envoi (anti-bot). */
-export const MIN_FILL_TIME_MS = 3000;
-
-const E = briefCopy.errors;
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const URL_RE = /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?(\/\S*)?$/i;
-const TEL_RE = /^\+?[0-9 ().-]{6,30}$/;
-
-export function fieldError(f: Field, value: string): string | null {
-  const v = value.trim();
-  if (!v) return f.required ? E.required(f.label) : null;
-  if (f.minLength && v.length < f.minLength) return E.min(f.label, f.minLength);
-  if (v.length > f.maxLength) return E.max(f.label, f.maxLength);
-  if (f.type === "email" && !EMAIL_RE.test(v)) return E.email(f.label);
-  if (f.type === "url" && !URL_RE.test(v)) return E.url(f.label);
-  if (f.type === "tel" && !TEL_RE.test(v)) return E.tel(f.label);
-  return null;
-}
-
-export function choiceError(g: ChoiceGroup, value: string | string[]): string | null {
-  const ids = g.options.map((o) => o.id);
-  const list = Array.isArray(value) ? value : value ? [value] : [];
-  if (list.length === 0) {
-    if (g.required === false) return null;
-    return g.multiple ? E.pickMany(g.legend) : E.pickOne(g.legend);
-  }
-  if (!g.multiple && list.length > 1) return E.pickOne(g.legend);
-  if (list.some((id) => !ids.includes(id)) || new Set(list).size !== list.length) {
-    return E.pickMany(g.legend);
-  }
-  const exclusive = g.options.filter((o) => o.exclusive).map((o) => o.id);
-  if (list.length > 1 && list.some((id) => exclusive.includes(id))) return E.pickMany(g.legend);
-  return null;
-}
+export {
+  choiceError,
+  emptyAnswers,
+  fieldError,
+  MIN_FILL_TIME_MS,
+  type Answers,
+} from "./brief-rules";
+import type { Answers } from "./brief-rules";
 
 const fieldSchema = (f: Field) =>
   z.preprocess(
@@ -86,7 +60,7 @@ export const answersSchema = z.object(
   Object.assign({}, ...briefSteps.map(stepShape)),
 ) as z.ZodType<Answers>;
 
-export const consentSchema = z.literal(true, { error: E.consent });
+export const consentSchema = z.literal(true, { error: briefCopy.errors.consent });
 
 /** Enveloppe envoyée à l’API. */
 export const briefRequestSchema = z.object({
@@ -94,16 +68,6 @@ export const briefRequestSchema = z.object({
   consent: consentSchema,
   /** Honeypot : doit rester vide. */
   website: z.string().max(200).optional().default(""),
-  /** Horodatage (ms) de l’affichage du formulaire. */
-  startedAt: z.number().int().positive(),
+  /** Jeton anti-robot signé par le serveur (GET /api/brief/token). */
+  token: z.string().max(200),
 });
-
-/** Valeurs initiales vides pour chaque question. */
-export function emptyAnswers(): Answers {
-  const a: Answers = {};
-  for (const s of briefSteps) {
-    if (s.choice) a[s.choice.name] = s.choice.multiple ? [] : "";
-    for (const f of s.fields ?? []) a[f.name] = "";
-  }
-  return a;
-}

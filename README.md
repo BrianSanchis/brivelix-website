@@ -55,7 +55,7 @@ docker run --rm -p 3000:3000 --env-file .env.local brivelix
 
 ### Rate limiting
 
-`lib/rate-limit.ts` limite à 5 envois / 10 min par IP, en mémoire : adapté à un seul conteneur. Avec plusieurs instances, implémentez l’interface `RateLimiter` avec Redis et retournez-la dans `getRateLimiter()`.
+`lib/rate-limit.ts` limite, en mémoire, à 5 envois valides / 10 min par IP (préfixe /64 en IPv6), 30 requêtes / 10 min par IP et 50 envois / heure au total. Les requêtes invalides et les échecs d’envoi ne consomment pas le quota d’envoi. Adapté à un seul conteneur ; avec plusieurs instances, implémentez l’interface `RateLimiter` avec Redis et retournez-la dans `getRateLimiters()`.
 
 ## Qualité
 
@@ -72,10 +72,19 @@ docker run --rm -p 3000:3000 --env-file .env.local brivelix
 | Stack                                                                                 | `content/stack.ts`                                                                                         |
 | Parcours (profil + frise)                                                             | `content/timeline.ts` — photo dans `public/brian.jpg`                                                      |
 | Questionnaire : étapes, questions, options, champs, budgets, messages                 | `content/brief.ts`                                                                                         |
-| Mentions légales                                                                      | `app/mentions-legales/page.tsx`                                                                            |
+| Mentions légales (éditeur, SIRET, adresse, puis `ready: true`)                        | `content/legal.ts`                                                                                         |
 | Section Sécurité : cadenas et sphère chiffrée                                         | `public/LockTop.png`, `public/LockMain.png`, `public/encryption.webm`                                      |
 | Couleurs, effets (gloss, glass, grain…)                                               | `app/globals.css`                                                                                          |
 | Logo, dégradé, grain                                                                  | `public/brivelix-mark.svg` (+ `components/ui/BrivelixMark.tsx`), `public/gradient.jpg`, `public/grain.png` |
+
+Les variantes de la sphère chiffrée se régénèrent depuis `public/encryption.webm` (1080p) avec ffmpeg :
+
+```bash
+ffmpeg -i encryption.webm -vf scale=-2:720 -c:v libvpx-vp9 -b:v 0 -crf 38 -an encryption-720.webm
+ffmpeg -i encryption.webm -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -movflags +faststart -an encryption.mp4
+ffmpeg -i encryption.webm -vf scale=-2:720 -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart -an encryption-720.mp4
+ffmpeg -ss 1.2 -i encryption.webm -frames:v 1 -vf scale=-2:720 -q:v 6 encryption-poster.jpg
+```
 
 Le questionnaire est **piloté par la configuration** : ajouter une étape, un champ ou une option dans `content/brief.ts` met à jour automatiquement l’affichage, la validation (client et serveur), le récapitulatif et l’email. Gardez les `name` / `id` uniques.
 

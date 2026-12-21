@@ -51,7 +51,17 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      {
+        // Fichiers statiques de public/ (non versionnés) : une semaine en cache,
+        // puis revalidation en arrière-plan. Renommez un fichier pour forcer sa mise à jour.
+        source: "/:file(.*\\.(?:png|jpg|jpeg|webp|avif|svg|webm|mp4))",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" },
+        ],
+      },
+    ];
   },
 };
 

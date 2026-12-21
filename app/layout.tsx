@@ -24,20 +24,7 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: "fr_FR",
-    siteName: site.name,
-    title: site.title,
-    description: site.description,
-    url: "/",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: site.title,
-    description: site.description,
-  },
+  // Open Graph, Twitter et canonical sont définis page par page (lib/metadata.ts).
 };
 
 export const viewport: Viewport = {

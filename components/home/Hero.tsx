@@ -7,7 +7,7 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="container-site grid items-center gap-16 pt-10 pb-[60px] md:grid-cols-[1.15fr_1fr] md:pt-16"
+      className="container-site grid items-center gap-16 pt-10 pb-[60px] md:pt-16 lg:grid-cols-[1.15fr_1fr]"
     >
       <div>
         <p className="glass inline-flex min-h-9 items-center rounded-full px-4 font-mono text-sm text-white/90">
@@ -15,7 +15,7 @@ export function Hero() {
         </p>
         <h1
           id="hero-title"
-          className="mt-6 font-mono text-[clamp(40px,5vw,62px)] leading-[1.08] font-extrabold tracking-tight text-balance"
+          className="mt-6 font-mono text-[clamp(34px,5vw,62px)] leading-[1.08] font-extrabold tracking-tight text-balance"
         >
           {hero.titleStart}
           <span className="text-gradient">{hero.titleHighlight}</span>

@@ -3,11 +3,12 @@ import { BrivelixMark } from "./BrivelixMark";
 /** Bloc carré de marque : logo + « Brivelix » sur le dégradé granuleux. */
 export function BrandBlock() {
   return (
-    <div className="relative mx-auto w-full max-w-[380px]">
+    // Décoratif : le nom est déjà annoncé par le logo de l’en-tête.
+    <div aria-hidden className="relative mx-auto w-full max-w-[260px] md:max-w-[380px]">
       {/* Halo violet flouté */}
       <div
         aria-hidden
-        className="absolute -inset-4 -z-10 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.55),transparent_65%)] blur-2xl sm:-inset-10"
+        className="absolute -inset-4 -z-10 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.55),transparent_65%)] sm:-inset-10 md:blur-2xl"
       />
       <div className="animate-float">
         <div className="brand-bg grain gloss flex aspect-square w-full flex-col items-center justify-center gap-4 rounded-[88px] border border-white/30 shadow-[0_40px_90px_rgba(88,28,135,0.6)]">

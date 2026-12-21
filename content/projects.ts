@@ -1,6 +1,6 @@
 export const projectsSection = {
   eyebrow: "Projets",
-  title: "Quelques produits que nous avons construits.",
+  title: "Un projet récent.",
   link: "Discuter du vôtre →",
 } as const;
 
@@ -24,7 +24,7 @@ export const projects: Project[] = [
     year: "2026",
     name: "ABAJ",
     description:
-      "Interface d’une banque en ligne\u00A0: tableau de bord, comptes, virements, épargne et conversion de devises. J’ai réalisé le frontend, ainsi qu’une petite partie des microservices en Spring Boot.",
+      "Interface d’une banque en ligne\u00A0: tableau de bord, comptes, virements, épargne et conversion de devises. Projet mené en équipe\u00A0: Brian Sanchis a réalisé le frontend, ainsi qu’une petite partie des microservices en Spring Boot.",
     image: "/projects/abaj.jpg",
     imageAlt:
       "Tableau de bord de l’application bancaire ABAJ\u00A0: solde total, graphique d’évolution et dernières opérations",

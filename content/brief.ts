@@ -46,60 +46,8 @@ export type BriefStep = {
   fields?: Field[];
 };
 
+// « Vous » est en dernier : on parle du projet d’abord, l’identité ensuite (moins d’abandons).
 export const briefSteps: BriefStep[] = [
-  {
-    id: "vous",
-    short: "Vous",
-    title: "Qui êtes-vous ?",
-    help: "Pour savoir à qui nous parlons et comment vous recontacter.",
-    recap: "Vous",
-    choice: {
-      name: "structure",
-      legend: "Votre structure",
-      multiple: false,
-      options: [
-        { id: "startup", label: "Startup", hint: "En création ou en croissance" },
-        { id: "pme", label: "PME / ETI", hint: "Entreprise établie" },
-        { id: "groupe", label: "Grand groupe", hint: "Direction métier ou DSI" },
-        { id: "independant", label: "Indépendant·e", hint: "Porteur de projet solo" },
-        { id: "public", label: "Association / public", hint: "Collectivité, école, ONG" },
-      ],
-    },
-    fields: [
-      {
-        name: "name",
-        label: "Nom et prénom",
-        type: "text",
-        required: true,
-        maxLength: 100,
-        autoComplete: "name",
-      },
-      {
-        name: "email",
-        label: "Email professionnel",
-        type: "email",
-        required: true,
-        maxLength: 200,
-        autoComplete: "email",
-      },
-      {
-        name: "company",
-        label: "Entreprise",
-        type: "text",
-        maxLength: 120,
-        autoComplete: "organization",
-      },
-      {
-        name: "role",
-        label: "Votre rôle",
-        type: "text",
-        maxLength: 100,
-        autoComplete: "organization-title",
-        placeholder: "Fondateur, CTO, chef de produit…",
-      },
-      { name: "phone", label: "Téléphone", type: "tel", maxLength: 30, autoComplete: "tel" },
-    ],
-  },
   {
     id: "type",
     short: "Type de projet",
@@ -116,7 +64,7 @@ export const briefSteps: BriefStep[] = [
           label: "Site vitrine / portfolio",
           hint: "Présenter votre activité ou votre parcours",
         },
-        { id: "saas", label: "SaaS sur-mesure", hint: "Une application web complète" },
+        { id: "saas", label: "SaaS sur mesure", hint: "Une application web complète" },
         { id: "redesign", label: "Refonte / évolution", hint: "Améliorer un produit existant" },
         { id: "cloud", label: "Cloud & DevOps", hint: "CI/CD, conteneurs, hébergement" },
         {
@@ -245,7 +193,7 @@ export const briefSteps: BriefStep[] = [
       multiple: true,
       options: [
         { id: "hosting-eu", label: "Hébergement France / UE", hint: "Souveraineté des données" },
-        { id: "sensitive", label: "Données sensibles", hint: "Santé, finance, RGPD renforcé" },
+        { id: "sensitive", label: "Données sensibles", hint: "Finance, RH, RGPD renforcé" },
         { id: "sso", label: "SSO d’entreprise", hint: "Entra, Google, Okta" },
         { id: "si", label: "Intégration au SI", hint: "ERP, CRM, annuaire" },
         { id: "a11y", label: "Accessibilité", hint: "RGAA / WCAG" },
@@ -330,11 +278,69 @@ export const briefSteps: BriefStep[] = [
       },
     ],
   },
+  {
+    id: "vous",
+    short: "Vous",
+    title: "Qui êtes-vous ?",
+    help: "Pour savoir à qui nous parlons et comment vous recontacter.",
+    recap: "Vous",
+    choice: {
+      name: "structure",
+      legend: "Votre structure",
+      multiple: false,
+      options: [
+        { id: "startup", label: "Startup", hint: "En création ou en croissance" },
+        { id: "pme", label: "PME / ETI", hint: "Entreprise établie" },
+        { id: "groupe", label: "Grand groupe", hint: "Direction métier ou DSI" },
+        { id: "independant", label: "Indépendant·e", hint: "Porteur de projet solo" },
+        { id: "public", label: "Association / public", hint: "Collectivité, école, ONG" },
+      ],
+    },
+    fields: [
+      {
+        name: "name",
+        label: "Nom et prénom",
+        type: "text",
+        required: true,
+        maxLength: 100,
+        autoComplete: "name",
+      },
+      {
+        name: "email",
+        label: "E-mail professionnel",
+        type: "email",
+        required: true,
+        maxLength: 200,
+        autoComplete: "email",
+      },
+      {
+        name: "company",
+        label: "Entreprise",
+        type: "text",
+        maxLength: 120,
+        autoComplete: "organization",
+      },
+      {
+        name: "role",
+        label: "Votre rôle",
+        type: "text",
+        maxLength: 100,
+        autoComplete: "organization-title",
+        placeholder: "Fondateur, CTO, chef de produit…",
+      },
+      { name: "phone", label: "Téléphone", type: "tel", maxLength: 30, autoComplete: "tel" },
+    ],
+  },
 ];
 
 export const briefCopy = {
+  meta: {
+    title: "Démarrer un projet",
+    description:
+      "Décrivez votre projet (SaaS, site vitrine, mission) en 8\u00A0étapes et environ 5\u00A0minutes. Première estimation gratuite sous 24\u00A0heures. Studio à Lyon.",
+  },
   eyebrow: "Démarrer un projet",
-  title: "Parlez-nous de votre SaaS.",
+  title: "Parlez-nous de votre projet.",
   subtitle:
     "8 étapes, environ 5 minutes. Plus vous êtes précis, plus notre première estimation sera juste.",
   back: "← Retour au site",
@@ -356,22 +362,25 @@ export const briefCopy = {
     privacyHref: "/mentions-legales#donnees-personnelles",
   },
   errors: {
-    required: (label: string) => `Complétez le champ « ${label} ».`,
+    required: (label: string) => `Complétez le champ «\u00A0${label}\u00A0».`,
     min: (label: string, n: number) =>
-      `Le champ « ${label} » doit contenir au moins ${n} caractères.`,
+      `Le champ «\u00A0${label}\u00A0» doit contenir au moins ${n}\u00A0caractères.`,
     max: (label: string, n: number) =>
-      `Le champ « ${label} » ne peut pas dépasser ${n} caractères.`,
-    email: (label: string) => `Indiquez une adresse email valide dans « ${label} ».`,
-    url: (label: string) => `Indiquez une adresse web valide dans « ${label} ».`,
-    tel: (label: string) => `Indiquez un numéro valide dans « ${label} ».`,
-    pickOne: (legend: string) => `Choisissez une option dans « ${legend} ».`,
-    pickMany: (legend: string) => `Choisissez au moins une option dans « ${legend} ».`,
+      `Le champ «\u00A0${label}\u00A0» ne peut pas dépasser ${n}\u00A0caractères.`,
+    email: (label: string) => `Indiquez une adresse e-mail valide dans «\u00A0${label}\u00A0».`,
+    url: (label: string) => `Indiquez une adresse web valide dans «\u00A0${label}\u00A0».`,
+    tel: (label: string) => `Indiquez un numéro valide dans «\u00A0${label}\u00A0».`,
+    pickOne: (legend: string) => `Choisissez une option dans «\u00A0${legend}\u00A0».`,
+    pickMany: (legend: string) => `Choisissez au moins une option dans «\u00A0${legend}\u00A0».`,
     consent: "Cochez la case pour accepter d’être recontacté.",
-    server: "Oups, l’envoi a échoué. Vos réponses sont conservées : réessayez dans un instant.",
+    server:
+      "Oups, l’envoi a échoué. Vos réponses sont conservées\u00A0: réessayez dans un instant.",
     rateLimited: "Trop de demandes envoyées. Réessayez dans quelques minutes.",
   },
   success: {
-    title: (firstName: string) => `Merci${firstName ? ` ${firstName}` : ""}, c’est envoyé !`,
+    title: (firstName: string) => `Merci${firstName ? ` ${firstName}` : ""}, c’est envoyé\u00A0!`,
+    text: (delay: string) =>
+      `Nous étudions votre projet et revenons vers vous sous ${delay} avec une première estimation et des questions complémentaires si besoin.`,
     back: "← Retour au site",
   },
 } as const;

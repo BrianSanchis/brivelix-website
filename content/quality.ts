@@ -19,7 +19,7 @@ export const qualityItems: { title: string; text: string; icon: IconName }[] = [
   },
   {
     title: "Revue de code",
-    text: "Aucune modification n’arrive en production sans relecture.",
+    text: "Chaque modification est relue et analysée avant la mise en production.",
     icon: "review",
   },
   {

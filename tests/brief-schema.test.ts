@@ -39,7 +39,7 @@ function validAnswers(): Answers {
 
 describe("fieldError", () => {
   it("exige les champs obligatoires avec un message précis", () => {
-    expect(fieldError(field("name"), "  ")).toBe("Complétez le champ « Nom et prénom ».");
+    expect(fieldError(field("name"), "  ")).toBe("Complétez le champ «\u00A0Nom et prénom\u00A0».");
   });
 
   it("accepte un champ facultatif vide", () => {
@@ -50,9 +50,11 @@ describe("fieldError", () => {
     expect(fieldError(field("description"), "trop court")).toMatch(/au moins 30/);
   });
 
-  it("valide les formats email, URL et téléphone", () => {
-    expect(fieldError(field("email"), "pas-un-email")).toMatch(/email valide/);
+  it("valide les formats e-mail, URL et téléphone", () => {
+    expect(fieldError(field("email"), "pas-un-email")).toMatch(/e-mail valide/);
     expect(fieldError(field("email"), "a@b.fr")).toBeNull();
+    expect(fieldError(field("email"), "x<a@b.co>")).not.toBeNull();
+    expect(fieldError(field("email"), "a@b.co,c@d.fr")).not.toBeNull();
     expect(fieldError(field("existingUrl"), "monsite.fr")).toBeNull();
     expect(fieldError(field("existingUrl"), "javascript:alert(1)")).toMatch(/adresse web/);
     expect(fieldError(field("phone"), "+33 6 12 34 56 78")).toBeNull();
@@ -78,6 +80,18 @@ describe("choiceError", () => {
   it("refuse l’option exclusive combinée à une autre", () => {
     expect(choiceError(group("constraints"), ["none"])).toBeNull();
     expect(choiceError(group("constraints"), ["none", "sso"])).not.toBeNull();
+    expect(choiceError(group("features"), ["none"])).toBeNull();
+    expect(choiceError(group("features"), ["none", "auth"])).not.toBeNull();
+  });
+
+  it("accepte un budget connu et refuse le reste", () => {
+    expect(choiceError(group("budget"), "b2")).toBeNull();
+    expect(choiceError(group("budget"), "b9")).not.toBeNull();
+    expect(choiceError(group("budget"), ["b1", "b2"])).not.toBeNull();
+  });
+
+  it("refuse plusieurs valeurs pour un choix unique", () => {
+    expect(choiceError(group("stage"), ["idea", "live"])).toMatch(/Choisissez une option/);
   });
 });
 
@@ -98,8 +112,18 @@ describe("schémas", () => {
   });
 
   it("exige le consentement dans la requête", () => {
-    const base = { answers: validAnswers(), startedAt: Date.now() };
+    const base = { answers: validAnswers(), token: "1.x" };
     expect(briefRequestSchema.safeParse({ ...base, consent: false }).success).toBe(false);
     expect(briefRequestSchema.safeParse({ ...base, consent: true }).success).toBe(true);
+  });
+
+  it("refuse un brief sans champ obligatoire ou sans jeton", () => {
+    const sansEmail: Answers = validAnswers();
+    delete sansEmail.email;
+    const base = { consent: true, token: "1.x" };
+    expect(briefRequestSchema.safeParse({ ...base, answers: sansEmail }).success).toBe(false);
+    expect(briefRequestSchema.safeParse({ consent: true, answers: validAnswers() }).success).toBe(
+      false,
+    );
   });
 });

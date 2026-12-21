@@ -8,6 +8,12 @@ www.{$DOMAIN} {
 
 {$DOMAIN} {
 	encode zstd gzip
+
+	# Corps des requêtes API plafonné avant même d’atteindre Next.js.
+	request_body /api/* {
+		max_size 64KB
+	}
+
 	reverse_proxy web:3000
 
 	header {

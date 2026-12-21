@@ -8,7 +8,7 @@ describe("briefToSections", () => {
     const sections = briefToSections({ ...emptyAnswers(), projectTypes: ["saas", "cloud"] });
     expect(sections).toHaveLength(briefSteps.length);
     const type = sections.find((s) => s.title === "Type de projet");
-    expect(type?.rows[0].value).toBe("SaaS sur-mesure, Cloud & DevOps");
+    expect(type?.rows[0].value).toBe("SaaS sur mesure, Cloud & DevOps");
   });
 
   it("affiche un tiret pour les réponses vides", () => {

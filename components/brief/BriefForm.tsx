@@ -5,12 +5,33 @@ import { useEffect, useId, useRef, useState } from "react";
 import { briefCopy as copy, briefSteps } from "@/content/brief";
 import { site } from "@/content/site";
 import { briefToSections, firstName } from "@/lib/brief-labels";
-import { answersSchema, emptyAnswers, stepSchemas, type Answers } from "@/lib/brief-schema";
+import {
+  emptyAnswers,
+  firstInvalidStep,
+  MIN_FILL_TIME_MS,
+  normalizeAnswers,
+  stepErrors,
+  stepKeys,
+  type Answers,
+} from "@/lib/brief-rules";
+import { restoreDraft, toggleChoice } from "@/lib/brief-draft";
 import { CheckIcon } from "@/components/ui/Icons";
 import { FieldInput } from "./FieldInput";
 import { OptionGrid } from "./OptionGrid";
 
 type Status = "idle" | "sending" | "success" | "error";
+
+/** Demande un jeton anti-robot au serveur (null en cas d’échec réseau). */
+async function fetchToken(): Promise<string | null> {
+  try {
+    const res = await fetch("/api/brief/token", { cache: "no-store" });
+    if (!res.ok) return null;
+    const body = (await res.json()) as { token?: unknown };
+    return typeof body.token === "string" ? body.token : null;
+  } catch {
+    return null;
+  }
+}
 
 const STORAGE_KEY = "brivelix-brief";
 const QUESTION_COUNT = briefSteps.length;
@@ -26,7 +47,7 @@ export function BriefForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [sentName, setSentName] = useState("");
   const [honeypot, setHoneypot] = useState("");
-  const startedAt = useRef(0);
+  const [token, setToken] = useState<string | null>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const restored = useRef(false);
@@ -35,35 +56,43 @@ export function BriefForm() {
 
   // Restaure les réponses après un rechargement, puis les sauvegarde à chaque changement.
   useEffect(() => {
-    startedAt.current = Date.now();
+    let draftToken: string | null = null;
     try {
-      const saved = sessionStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const data = JSON.parse(saved) as { answers?: Answers; step?: number; consent?: boolean };
-        const base = emptyAnswers();
-        for (const key of Object.keys(base)) {
-          const v = data.answers?.[key];
-          if (Array.isArray(base[key]) ? Array.isArray(v) : typeof v === "string") base[key] = v!;
-        }
+      const draft = restoreDraft(sessionStorage.getItem(STORAGE_KEY));
+      if (draft) {
+        draftToken = draft.token;
         // eslint-disable-next-line react-hooks/set-state-in-effect -- lecture unique d’un stockage externe au montage
-        setAnswers(base);
-        setConsent(data.consent === true);
-        setStep(Math.min(Math.max(0, Number(data.step) || 0), RECAP_INDEX));
+        setToken(draft.token);
+        setAnswers(draft.answers);
+        setConsent(draft.consent);
+        setStep(draft.step);
+      }
+      // Offre choisie sur l’accueil (/demarrer?type=…) : présélectionne le type de projet.
+      const type = new URLSearchParams(window.location.search).get("type");
+      const typeGroup = briefSteps.find((s) => s.choice?.name === "projectTypes")?.choice;
+      if (type && typeGroup?.options.some((o) => o.id === type)) {
+        setAnswers((a) =>
+          Array.isArray(a.projectTypes) && a.projectTypes.length > 0
+            ? a
+            : { ...a, projectTypes: [type] },
+        );
       }
     } catch {
       /* stockage indisponible ou corrompu : on repart de zéro */
     }
     restored.current = true;
+    // Jeton anti-robot : demandé une seule fois, puis conservé dans le brouillon.
+    if (!draftToken) void fetchToken().then((t) => t && setToken((cur) => cur ?? t));
   }, []);
 
   useEffect(() => {
     if (!restored.current || status === "success") return;
     try {
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ answers, step, consent }));
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ answers, step, consent, token }));
     } catch {
       /* quota / navigation privée */
     }
-  }, [answers, step, consent, status]);
+  }, [answers, step, consent, token, status]);
 
   const focusHeading = () =>
     requestAnimationFrame(() => {
@@ -82,32 +111,29 @@ export function BriefForm() {
     focusHeading();
   };
 
-  /** Affiche les erreurs et place le focus sur le premier élément fautif. */
+  /**
+   * Affiche les erreurs et place le focus sur le premier élément fautif.
+   * Le message de l’élément est lu via aria-describedby à l’arrivée du focus :
+   * pas de doublon dans la zone d’alerte, réservée aux erreurs d’envoi.
+   */
   const showErrors = (errs: Record<string, string>, order: string[]) => {
     setErrors(errs);
+    setMessage("");
     const first = order.find((k) => errs[k]);
     if (!first) return;
-    setMessage(errs[first]);
     requestAnimationFrame(() => {
       const el =
         document.getElementById(fid(first)) ??
-        document.querySelector<HTMLElement>(`[data-field="${first}"] button`);
+        document.querySelector<HTMLElement>(`[data-field="${first}"] input:checked`) ??
+        document.querySelector<HTMLElement>(`[data-field="${first}"] input`);
       el?.focus();
     });
   };
 
   const validateStep = (index: number): boolean => {
-    const s = briefSteps[index];
-    const keys = [...(s.choice ? [s.choice.name] : []), ...(s.fields ?? []).map((f) => f.name)];
-    const subset = Object.fromEntries(keys.map((k) => [k, answers[k]]));
-    const result = stepSchemas[index].safeParse(subset);
-    if (result.success) return true;
-    const errs: Record<string, string> = {};
-    for (const issue of result.error.issues) {
-      const k = String(issue.path[0]);
-      errs[k] ??= issue.message;
-    }
-    showErrors(errs, keys);
+    const errs = stepErrors(index, answers);
+    if (Object.keys(errs).length === 0) return true;
+    showErrors(errs, stepKeys(briefSteps[index]));
     return false;
   };
 
@@ -125,52 +151,43 @@ export function BriefForm() {
 
   const toggle = (stepIndex: number, id: string) => {
     const group = briefSteps[stepIndex].choice!;
-    if (!group.multiple) return setValue(group.name, id);
-    const list = answers[group.name] as string[];
-    if (list.includes(id))
-      return setValue(
-        group.name,
-        list.filter((x) => x !== id),
-      );
-    const isExclusive = group.options.find((o) => o.id === id)?.exclusive;
-    const exclusiveIds = group.options.filter((o) => o.exclusive).map((o) => o.id);
-    setValue(
-      group.name,
-      isExclusive ? [id] : [...list.filter((x) => !exclusiveIds.includes(x)), id],
-    );
+    setValue(group.name, toggleChoice(group, answers[group.name] ?? [], id));
   };
 
   const submit = async () => {
     if (!consent) return showErrors({ [CONSENT]: copy.errors.consent }, [CONSENT]);
-    const parsed = answersSchema.safeParse(answers);
-    if (!parsed.success) {
+    const invalid = firstInvalidStep(answers);
+    if (invalid !== -1) {
       // Ne devrait pas arriver (chaque étape est validée) : renvoie à la première étape fautive.
-      const bad = String(parsed.error.issues[0]?.path[0]);
-      const idx = briefSteps.findIndex(
-        (s) => s.choice?.name === bad || s.fields?.some((f) => f.name === bad),
-      );
-      goTo(Math.max(0, idx));
+      goTo(invalid);
       return;
     }
+    const data = normalizeAnswers(answers);
     setStatus("sending");
     setMessage("");
-    try {
-      const res = await fetch("/api/brief", {
+    const send = (t: string) =>
+      fetch("/api/brief", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          answers: parsed.data,
-          consent: true,
-          website: honeypot,
-          startedAt: startedAt.current,
-        }),
+        body: JSON.stringify({ answers: data, consent: true, website: honeypot, token: t }),
       });
+    try {
+      let res = token ? await send(token) : null;
+      // Jeton absent ou expiré (onglet resté ouvert longtemps) : on en demande un
+      // nouveau, on attend le délai minimal anti-robot, puis on renvoie une fois.
+      if (!res || res.status === 409) {
+        const fresh = await fetchToken();
+        if (!fresh) throw new Error("token");
+        setToken(fresh);
+        await new Promise((r) => setTimeout(r, MIN_FILL_TIME_MS + 500));
+        res = await send(fresh);
+      }
       if (!res.ok) {
         setStatus("error");
         setMessage(res.status === 429 ? copy.errors.rateLimited : copy.errors.server);
         return;
       }
-      setSentName(firstName(parsed.data));
+      setSentName(firstName(data));
       setStatus("success");
       sessionStorage.removeItem(STORAGE_KEY);
       focusHeading();
@@ -197,8 +214,7 @@ export function BriefForm() {
           {copy.success.title(sentName)}
         </h2>
         <p className="text-muted mt-3 text-lg leading-relaxed">
-          On étudie votre projet et on revient vers vous sous {site.responseDelay} avec une première
-          estimation et des questions complémentaires si besoin.
+          {copy.success.text(site.responseDelay)}
         </p>
         <Link
           href="/"
@@ -261,6 +277,7 @@ export function BriefForm() {
                 group={current.choice}
                 error={errors[current.choice.name]}
                 errorId={fid(`${current.choice.name}-error`)}
+                idPrefix={uid}
                 selected={([] as string[])
                   .concat(answers[current.choice.name] ?? [])
                   .filter(Boolean)}
@@ -318,7 +335,7 @@ export function BriefForm() {
             />
           </div>
 
-          <div aria-live="assertive" role="status">
+          <div role="alert">
             {message && (
               <p className="mt-6 rounded-xl border border-rose-300/40 bg-rose-500/10 px-4 py-3 text-rose-100">
                 {message}
@@ -327,14 +344,18 @@ export function BriefForm() {
           </div>
 
           <div className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
-            <button
-              type="button"
-              className="btn btn-glass glass"
-              disabled={step === 0 || status === "sending"}
-              onClick={() => goTo(step - 1)}
-            >
-              {copy.prev}
-            </button>
+            {step > 0 ? (
+              <button
+                type="button"
+                className="btn btn-glass glass"
+                disabled={status === "sending"}
+                onClick={() => goTo(step - 1)}
+              >
+                {copy.prev}
+              </button>
+            ) : (
+              <span aria-hidden className="hidden sm:block" />
+            )}
             <button
               type="submit"
               className="btn btn-primary gloss gloss-soft"
@@ -372,18 +393,20 @@ function Recap({ answers, onEdit, consent, consentId, consentError, onConsent }:
         {briefToSections(answers).map((section) => (
           <section
             key={section.title}
-            aria-label={section.title}
+            aria-labelledby={`recap-${section.stepIndex}`}
             className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5"
           >
             <div className="flex items-center justify-between gap-4">
-              <h3 className="font-mono text-lg font-bold">{section.title}</h3>
+              <h3 id={`recap-${section.stepIndex}`} className="font-mono text-lg font-bold">
+                {section.title}
+              </h3>
               <button
                 type="button"
                 onClick={() => onEdit(section.stepIndex)}
                 className="text-lilac inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-medium underline-offset-4 hover:text-white hover:underline"
               >
                 {copy.recap.edit}
-                <span className="sr-only"> : {section.title}</span>
+                <span className="sr-only">{`\u00A0: ${section.title}`}</span>
               </button>
             </div>
             <dl className="mt-2 grid gap-2">
@@ -399,7 +422,7 @@ function Recap({ answers, onEdit, consent, consentId, consentError, onConsent }:
       </div>
 
       <div>
-        <div className="flex items-start gap-3">
+        <div className="flex min-h-11 items-start gap-3">
           <input
             id={consentId}
             type="checkbox"
@@ -408,13 +431,16 @@ function Recap({ answers, onEdit, consent, consentId, consentError, onConsent }:
             onChange={(e) => onConsent(e.target.checked)}
             aria-invalid={consentError ? true : undefined}
             aria-describedby={consentError ? `${consentId}-error` : undefined}
-            className="mt-1 size-5 shrink-0 accent-[#7C3AED]"
+            className="mt-0.5 size-6 shrink-0 cursor-pointer accent-[#7C3AED]"
           />
-          <label htmlFor={consentId} className="leading-relaxed text-white/90">
+          <label
+            htmlFor={consentId}
+            className="flex-1 cursor-pointer leading-relaxed text-white/90"
+          >
             {copy.recap.consent} <span className="text-sm text-white/60">{copy.required}</span>
           </label>
         </div>
-        <p className="mt-2 pl-8 text-sm">
+        <p className="mt-2 pl-9 text-sm">
           <Link
             href={copy.recap.privacyHref}
             className="text-lilac underline underline-offset-4 hover:text-white"
@@ -423,7 +449,7 @@ function Recap({ answers, onEdit, consent, consentId, consentError, onConsent }:
           </Link>
         </p>
         {consentError && (
-          <p id={`${consentId}-error`} className="mt-2 pl-8 text-sm text-rose-200">
+          <p id={`${consentId}-error`} className="mt-2 pl-9 text-sm text-rose-200">
             {consentError}
           </p>
         )}

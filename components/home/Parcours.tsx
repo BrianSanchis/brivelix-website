@@ -15,8 +15,8 @@ export function Parcours() {
         title={parcoursSection.title}
       />
 
-      <div className="mt-12 grid items-start gap-10 md:grid-cols-[minmax(0,420px)_1fr] md:gap-14">
-        <article className="glass gloss w-full max-w-[420px] rounded-[32px] p-6 md:sticky md:top-28 md:p-7">
+      <div className="mt-12 grid items-start gap-10 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-14">
+        <article className="glass gloss w-full max-w-[420px] rounded-[32px] p-6 md:p-7 lg:sticky lg:top-28">
           <div className="flex items-center gap-4 md:gap-5">
             <div className="relative size-20 shrink-0 overflow-hidden rounded-full bg-[linear-gradient(150deg,#7C3AED,#4C1D95_60%,#2E1065)] shadow-[0_0_0_2px_rgba(196,181,253,0.55),0_0_28px_rgba(139,92,246,0.45)] md:size-24">
               {hasPhoto ? (
@@ -57,6 +57,7 @@ export function Parcours() {
                   className="text-lilac inline-flex min-h-11 items-center font-medium hover:text-white"
                 >
                   {l.label}
+                  <span className="sr-only"> (nouvel onglet)</span>
                 </a>
               ))}
             </div>

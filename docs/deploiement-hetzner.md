@@ -174,7 +174,16 @@ _Settings › Secrets and variables › Actions_ :
 | `SONAR_TOKEN`         | secret   | jeton SonarCloud (analyse sautée s’il est absent)                                         |
 | `SITE_URL`            | variable | `https://votre-domaine.fr`                                                                |
 
-Créez aussi l’environnement **production** (_Settings › Environments_) : vous pouvez y exiger une validation manuelle avant chaque déploiement.
+Créez aussi l’environnement **production** (_Settings › Environments_) et, comme le dépôt est public, verrouillez-le :
+
+- **Required reviewers** : vous-même, pour valider chaque déploiement ;
+- **Deployment branches and tags** : _Selected branches_ → `main` uniquement.
+
+Dans _Settings › Actions › General_, réglez aussi _Fork pull request workflows_ sur **Require approval for all external contributors**.
+
+Le workflow `Deploy` ne construit l’image qu’après une CI verte sur un **push** vers `main` de ce dépôt (jamais pour une PR venant d’un fork), puis déploie l’image par son digest (`ghcr.io/…@sha256:…`) et non par `latest`.
+
+Après toute modification de `deploy/Caddyfile` ou `deploy/docker-compose.yml`, recopiez-les sur le serveur (`scp`, voir plus haut) puis `docker compose up -d` : le workflow ne les envoie pas.
 
 ## 7. Exploitation
 
@@ -185,4 +194,4 @@ Créez aussi l’environnement **production** (_Settings › Environments_) : vo
 | Revenir à une version | `IMAGE=ghcr.io/votre-compte/brivelix:<sha> docker compose up -d web` |
 | Redéployer à la main  | onglet _Actions › Deploy › Run workflow_                             |
 
-Le rate limiting du formulaire est en mémoire : adapté à un seul conteneur `web`. Si vous en lancez plusieurs, branchez Redis (voir `lib/rate-limit.ts`).
+Le rate limiting du formulaire est en mémoire (5 envois / 10 min par IP ou préfixe IPv6 /64, 30 requêtes / 10 min, 50 envois / heure au total) : adapté à un seul conteneur `web`. Si vous en lancez plusieurs, branchez Redis (voir `lib/rate-limit.ts`).

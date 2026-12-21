@@ -1,14 +1,9 @@
-import type { Metadata } from "next";
 import { BriefForm } from "@/components/brief/BriefForm";
 import { SimpleHeader } from "@/components/layout/SimpleHeader";
 import { briefCopy } from "@/content/brief";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Démarrer un projet",
-  description:
-    "Parlez-nous de votre SaaS : 8 étapes, environ 5 minutes, pour une première estimation de votre SaaS.",
-  alternates: { canonical: "/demarrer" },
-};
+export const metadata = pageMetadata({ ...briefCopy.meta, path: "/demarrer" });
 
 export default function StartPage() {
   return (

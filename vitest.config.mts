@@ -12,7 +12,7 @@ export default defineConfig({
       provider: "v8",
       reporter: ["text", "lcov"],
       include: ["lib/**/*.ts"],
-      exclude: ["lib/email.ts", "lib/og-assets.ts"],
+      exclude: ["lib/og-assets.ts"],
     },
   },
 });

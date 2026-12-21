@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
 import { SimpleHeader } from "@/components/layout/SimpleHeader";
@@ -6,12 +5,9 @@ import { CheckIcon } from "@/components/ui/Icons";
 import { IconBadge } from "@/components/ui/IconBadge";
 import { Lock } from "@/components/ui/Lock";
 import { securityPage as c } from "@/content/security";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: c.meta.title,
-  description: c.meta.description,
-  alternates: { canonical: "/securite" },
-};
+export const metadata = pageMetadata({ ...c.meta, path: "/securite" });
 
 export default function SecurityPage() {
   return (
@@ -37,7 +33,7 @@ export default function SecurityPage() {
           <div className="relative flex justify-center py-6">
             <div
               aria-hidden
-              className="absolute top-1/2 left-1/2 size-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.45),transparent_70%)] blur-2xl"
+              className="absolute top-1/2 left-1/2 size-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.45),transparent_70%)] md:blur-2xl"
             />
             <div className="animate-float">
               <Lock className="w-[150px] md:w-[180px]" />
