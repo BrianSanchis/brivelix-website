@@ -27,7 +27,7 @@ export const timeline: { date: string; title: string; text: string }[] = [
   {
     date: "Sept.\u00A02026 – aujourd’hui",
     title: "Alternant développeur · Sopra Steria",
-    text: "Développement d’applications pour les logiciels TER de la SNCF, en Java et C#.",
+    text: "Développement d’applications en Java / Spring Boot pour les logiciels TER de la SNCF.",
   },
   {
     date: "Août\u00A02025 – juil.\u00A02026",
