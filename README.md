@@ -95,7 +95,6 @@ Typographie française : utilisez ` ` (espace insécable) avant `? ! : ;` et l�
 - [ ] `content/site.ts` : `responseDelay` → **[DÉLAI DE RÉPONSE]** (ex. « 48 h »)
 - [ ] `content/site.ts` : `url` ou `NEXT_PUBLIC_SITE_URL` → domaine définitif
 - [ ] `content/projects.ts` : 3 × **[CATÉGORIE]**, **[ANNÉE]**, **[NOM DU PROJET]**, **[Une phrase…]** + captures (`image`, `imageAlt`)
-- [ ] `content/brief.ts` : fourchettes **[MOINS DE X k€]**, **[X – Y k€]**, **[Y – Z k€]**, **[PLUS DE Z k€]**
 - [ ] `content/timeline.ts` : **[DATES]** (Clayens NP, CPE Lyon)
 - [ ] `public/brian.jpg` : photo portrait 4/5 (sinon placeholder dégradé)
 - [ ] `app/mentions-legales/page.tsx` : **[RAISON SOCIALE]**, **[FORME JURIDIQUE]**, **[CAPITAL]**, **[ADRESSE]**, **[NUMÉRO RCS]**, **[SIRET]**, **[NUMÉRO TVA]**, **[NOM DU DIRECTEUR DE LA PUBLICATION]**, **[DURÉE DE CONSERVATION À PRÉCISER]**

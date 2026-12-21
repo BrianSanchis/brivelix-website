@@ -277,12 +277,12 @@ export const briefSteps: BriefStep[] = [
       name: "budget",
       legend: "Budget",
       multiple: false,
-      // Fourchettes à remplir :
+      // Fourchettes alignées sur les offres (content/pricing.ts).
       options: [
-        { id: "b1", label: "[MOINS DE X k€]", hint: "Premier MVP ciblé" },
-        { id: "b2", label: "[X – Y k€]", hint: "MVP complet" },
-        { id: "b3", label: "[Y – Z k€]", hint: "Produit en production" },
-        { id: "b4", label: "[PLUS DE Z k€]", hint: "Plateforme ambitieuse" },
+        { id: "b1", label: "Moins de 500\u00A0€", hint: "Portfolio ou petit site" },
+        { id: "b2", label: "500 – 1\u00A0500\u00A0€", hint: "Site vitrine" },
+        { id: "b3", label: "1\u00A0500 – 5\u00A0000\u00A0€", hint: "Application ou premier SaaS" },
+        { id: "b4", label: "Plus de 5\u00A0000\u00A0€", hint: "SaaS complet" },
         { id: "unknown", label: "Je ne sais pas encore", hint: "On vous aide à estimer" },
       ],
     },
