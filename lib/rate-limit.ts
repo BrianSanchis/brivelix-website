@@ -1,9 +1,9 @@
 /**
  * Rate limiting par clé (IP).
  *
- * En dev / sans configuration : stockage en mémoire (réinitialisé à chaque
- * démarrage et non partagé entre instances serverless).
- * En production, branchez un store partagé (Upstash Redis, Vercel KV…) en
+ * Par défaut : stockage en mémoire. Suffisant en production avec un seul
+ * conteneur (cas du déploiement Hetzner) ; remis à zéro à chaque redémarrage.
+ * Avec plusieurs instances, branchez un store partagé (Redis, Upstash…) en
  * implémentant `RateLimiter` puis en l’exportant depuis `getRateLimiter()`.
  * Voir README.
  */

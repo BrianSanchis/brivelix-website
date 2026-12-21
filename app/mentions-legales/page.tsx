@@ -17,7 +17,7 @@ const sections: { id?: string; title: string; body: string }[] = [
   { title: "Contact", body: `Email : ${site.email}` },
   {
     title: "Hébergement",
-    body: "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — vercel.com",
+    body: "Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Allemagne — hetzner.com. Serveurs situés dans l’Union européenne (Allemagne ou Finlande).",
   },
   {
     id: "donnees-personnelles",

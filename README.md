@@ -1,8 +1,8 @@
 # Solvix — site vitrine
 
-Site vitrine du studio Solvix : page d’accueil one-page (`/`), questionnaire « Démarrer un projet » (`/demarrer`) et mentions légales (`/mentions-legales`).
+Site vitrine du studio Solvix : page d’accueil one-page (`/`), approche sécurité (`/securite`), questionnaire « Démarrer un projet » (`/demarrer`) et mentions légales (`/mentions-legales`).
 
-**Stack** : Next.js 16 (App Router, Cache Components) · TypeScript strict · Tailwind CSS 4 · zod · Resend. Polices JetBrains Mono + Inter via `next/font`.
+**Stack** : Next.js 16 (App Router, Cache Components, sortie standalone) · TypeScript strict · Tailwind CSS 4 · zod · Resend. Polices JetBrains Mono + Inter via `next/font`.
 
 ## Installation
 
@@ -31,22 +31,36 @@ npm run dev                  # http://localhost:3000
 
 Aucune clé n’est exposée côté client : seul `NEXT_PUBLIC_SITE_URL` est public.
 
-## Déploiement sur Vercel
+## Déploiement (Hetzner Cloud)
 
-1. Poussez le dépôt sur GitHub puis importez-le dans Vercel (framework détecté automatiquement).
-2. Dans _Settings › Environment Variables_, ajoutez les variables ci-dessus.
-3. Dans Resend, vérifiez votre domaine (DNS) et utilisez-le dans `BRIEF_FROM_EMAIL`.
-4. Déployez, puis testez le questionnaire de bout en bout.
+Le site est construit en **image Docker** (`output: "standalone"`, utilisateur non-root, système de fichiers en lecture seule) et servi derrière **Caddy** (HTTPS Let’s Encrypt automatique) sur un VPS Hetzner en Allemagne ou en Finlande.
 
-### Rate limiting en production
+| Fichier                        | Rôle                                                                                       |
+| ------------------------------ | ------------------------------------------------------------------------------------------ |
+| `Dockerfile`                   | build multi-étapes, image `node:24-alpine` minimale                                        |
+| `deploy/docker-compose.yml`    | services `web` (Next.js) et `caddy`, durcis (`read_only`, `cap_drop`, `no-new-privileges`) |
+| `deploy/Caddyfile`             | reverse proxy, redirection `www`, compression                                              |
+| `.github/workflows/ci.yml`     | lint, format, types, tests, build, SonarQube + quality gate                                |
+| `.github/workflows/deploy.yml` | après une CI verte sur `main` : image → GHCR → déploiement SSH                             |
+| `.github/dependabot.yml`       | mises à jour npm, GitHub Actions et Docker                                                 |
 
-`lib/rate-limit.ts` limite à 5 envois / 10 min par IP. L’implémentation par défaut est **en mémoire** : sur Vercel, chaque instance serverless a son propre compteur. Pour une limite globale, branchez un store partagé :
+👉 **Procédure complète et durcissement du VPS** (SSH par clé, pare-feu Hetzner + UFW, fail2ban, mises à jour automatiques) : [`docs/deploiement-hetzner.md`](docs/deploiement-hetzner.md).
+
+Tester l’image en local :
 
 ```bash
-npm i @upstash/ratelimit @upstash/redis
+docker build -t solvix .
+docker run --rm -p 3000:3000 --env-file .env.local solvix
 ```
 
-puis implémentez l’interface `RateLimiter` avec `Ratelimit.slidingWindow(5, "10 m")` et retournez-la dans `getRateLimiter()` lorsque `UPSTASH_REDIS_REST_URL` est défini.
+### Rate limiting
+
+`lib/rate-limit.ts` limite à 5 envois / 10 min par IP, en mémoire : adapté à un seul conteneur. Avec plusieurs instances, implémentez l’interface `RateLimiter` avec Redis et retournez-la dans `getRateLimiter()`.
+
+## Qualité
+
+- `npm test` : tests unitaires (Vitest) de la validation, de l’échappement, du rate limiting et du récapitulatif.
+- SonarCloud : renseignez `sonar-project.properties` et le secret `SONAR_TOKEN`. Sans lui, l’étape est sautée.
 
 ## Où modifier quoi
 
@@ -88,5 +102,7 @@ Typographie française : utilisez ` ` (espace insécable) avant `? ! : ;` et l�
 - [ ] `content/timeline.ts` : **[DATES]** (Clayens NP, CPE Lyon)
 - [ ] `public/brian.jpg` : photo portrait 4/5 (sinon placeholder dégradé)
 - [ ] `app/mentions-legales/page.tsx` : **[RAISON SOCIALE]**, **[FORME JURIDIQUE]**, **[CAPITAL]**, **[ADRESSE]**, **[NUMÉRO RCS]**, **[SIRET]**, **[NUMÉRO TVA]**, **[NOM DU DIRECTEUR DE LA PUBLICATION]**, **[DURÉE DE CONSERVATION À PRÉCISER]**
-- [ ] Variables Vercel : `RESEND_API_KEY`, `BRIEF_TO_EMAIL`, `BRIEF_FROM_EMAIL`, `NEXT_PUBLIC_SITE_URL`
-- [ ] (optionnel) Rate limiting partagé Upstash / Vercel KV
+- [ ] `content/pricing.ts` : **[MENTION TVA]** (ex. « TVA non applicable, art. 293 B du CGI »)
+- [ ] `sonar-project.properties` : **[ORGANISATION SONARCLOUD]**, **[CLE DU PROJET SONARCLOUD]**
+- [ ] Serveur : `/opt/solvix/.env` (`DOMAIN`, `IMAGE`, `RESEND_API_KEY`, `BRIEF_TO_EMAIL`, `BRIEF_FROM_EMAIL`)
+- [ ] GitHub : secrets `HETZNER_HOST`, `HETZNER_USER`, `HETZNER_SSH_KEY`, `HETZNER_KNOWN_HOSTS`, `SONAR_TOKEN` et variable `SITE_URL`
