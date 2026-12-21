@@ -12,25 +12,23 @@ export type Project = {
   /** Capture dans /public (ex. "/projects/mon-projet.jpg"). Sans image : dégradé violet. */
   image?: string;
   imageAlt?: string;
+  /** Dimensions réelles de la capture (évite le recadrage). */
+  imageSize?: { width: number; height: number };
+  /** Pastilles : périmètre ou technologies. */
+  tags?: string[];
 };
 
 export const projects: Project[] = [
   {
-    category: "[CATÉGORIE]",
-    year: "[ANNÉE]",
-    name: "[NOM DU PROJET]",
-    description: "[Une phrase sur le problème résolu et le résultat pour le client.]",
-  },
-  {
-    category: "[CATÉGORIE]",
-    year: "[ANNÉE]",
-    name: "[NOM DU PROJET]",
-    description: "[Une phrase sur le problème résolu et le résultat pour le client.]",
-  },
-  {
-    category: "[CATÉGORIE]",
-    year: "[ANNÉE]",
-    name: "[NOM DU PROJET]",
-    description: "[Une phrase sur le problème résolu et le résultat pour le client.]",
+    category: "Application bancaire",
+    year: "2026",
+    name: "ABAJ",
+    description:
+      "Interface d’une banque en ligne\u00A0: tableau de bord, comptes, virements, épargne et conversion de devises. J’ai réalisé le frontend, ainsi qu’une petite partie des microservices en Spring Boot.",
+    image: "/projects/abaj.jpg",
+    imageAlt:
+      "Tableau de bord de l’application bancaire ABAJ\u00A0: solde total, graphique d’évolution et dernières opérations",
+    imageSize: { width: 1912, height: 836 },
+    tags: ["Frontend", "Microservices Spring Boot"],
   },
 ];
