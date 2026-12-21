@@ -299,15 +299,20 @@ export function BriefForm() {
             )}
           </div>
 
-          {/* Honeypot : invisible pour les humains, rempli par les robots. */}
+          {/* Honeypot : invisible pour les humains, rempli par les robots.
+              Nom et libellé neutres pour que l’autoremplissage du navigateur
+              (Chrome, Safari, gestionnaires de mots de passe) ne le cible pas. */}
           <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-            <label htmlFor={fid("website")}>Site web</label>
+            <label htmlFor={fid("hp")}>Laisser ce champ vide</label>
             <input
-              id={fid("website")}
-              name="website"
+              id={fid("hp")}
+              name="bx_hp"
               type="text"
               tabIndex={-1}
-              autoComplete="off"
+              autoComplete="new-password"
+              data-1p-ignore
+              data-lpignore="true"
+              data-bwignore
               value={honeypot}
               onChange={(e) => setHoneypot(e.target.value)}
             />

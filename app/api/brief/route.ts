@@ -53,6 +53,9 @@ export async function POST(req: NextRequest) {
 
   // Honeypot rempli ou envoi trop rapide : on fait semblant d’accepter (ne pas renseigner les bots).
   if (website !== "" || Date.now() - startedAt < MIN_FILL_TIME_MS) {
+    console.warn(
+      `[brief] Envoi ignoré (anti-robot) : ${website !== "" ? "champ piège rempli" : "envoi trop rapide"}.`,
+    );
     return json({ ok: true }, 200);
   }
 
