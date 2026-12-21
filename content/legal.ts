@@ -41,7 +41,7 @@ export const legalSections: { id?: string; title: string; body: string }[] = [
   {
     id: "donnees-personnelles",
     title: "Données personnelles et confidentialité",
-    body: `Les informations transmises via le questionnaire «\u00A0Démarrer un projet\u00A0» sont traitées par ${p.name}, sur la base de votre consentement, uniquement pour répondre à votre demande. Elles ne sont jamais cédées à des tiers et sont conservées ${legal.retention}. Elles transitent par nos sous-traitants techniques, Vercel (hébergement du site) et Resend (envoi des e-mails), situés aux États-Unis et engagés dans le cadre de protection des données UE–États-Unis. Conformément au RGPD, vous disposez d’un droit d’accès, de rectification, d’effacement et d’opposition, ainsi que du droit de retirer votre consentement\u00A0: écrivez-nous à l’adresse ci-dessus. Vous pouvez aussi introduire une réclamation auprès de la CNIL (cnil.fr).`,
+    body: `Les informations transmises via le questionnaire «\u00A0Démarrer un projet\u00A0» sont traitées par ${p.name}, sur la base de votre consentement, uniquement pour répondre à votre demande. Elles ne sont jamais cédées à des tiers et sont conservées ${legal.retention}. Elles transitent par nos sous-traitants techniques, Vercel (hébergement du site) et Resend (envoi des e-mails), situés aux États-Unis. Conformément au RGPD, vous disposez d’un droit d’accès, de rectification, d’effacement et d’opposition, ainsi que du droit de retirer votre consentement\u00A0: écrivez-nous à l’adresse ci-dessus. Vous pouvez aussi introduire une réclamation auprès de la CNIL (cnil.fr).`,
   },
   {
     title: "Cookies",
