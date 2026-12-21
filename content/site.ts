@@ -11,7 +11,7 @@ export const site = {
   email: "brian.sanchis@icloud.com",
   linkedin: "https://www.linkedin.com/in/brian-sanchis-641201206/",
   github: "https://github.com/BrianSanchis",
-  responseDelay: "[DÉLAI DE RÉPONSE]",
+  responseDelay: "24\u00A0heures",
 } as const;
 
 export const nav = [
