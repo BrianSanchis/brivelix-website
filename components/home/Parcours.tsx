@@ -16,24 +16,28 @@ export function Parcours() {
       />
 
       <div className="mt-12 grid items-start gap-10 md:grid-cols-[minmax(0,420px)_1fr] md:gap-14">
-        <article className="glass gloss w-full max-w-[420px] rounded-[32px] p-4">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-[linear-gradient(150deg,#7C3AED,#4C1D95_60%,#2E1065)]">
-            {hasPhoto ? (
-              <Image
-                src={profile.photo}
-                alt={`Portrait de ${profile.name}`}
-                fill
-                sizes="(min-width: 768px) 390px, 100vw"
-                className="object-cover"
-              />
-            ) : (
-              <div aria-hidden className="grain absolute inset-0" />
-            )}
+        <article className="glass gloss w-full max-w-[420px] rounded-[32px] p-6 md:sticky md:top-28 md:p-7">
+          <div className="flex items-center gap-4 md:gap-5">
+            <div className="relative size-20 shrink-0 overflow-hidden rounded-full bg-[linear-gradient(150deg,#7C3AED,#4C1D95_60%,#2E1065)] shadow-[0_0_0_2px_rgba(196,181,253,0.55),0_0_28px_rgba(139,92,246,0.45)] md:size-24">
+              {hasPhoto ? (
+                <Image
+                  src={profile.photo}
+                  alt={`Portrait de ${profile.name}`}
+                  fill
+                  sizes="96px"
+                  className="object-cover"
+                />
+              ) : (
+                <div aria-hidden className="grain absolute inset-0" />
+              )}
+            </div>
+            <div className="min-w-0">
+              <h3 className="font-mono text-xl font-bold md:text-2xl">{profile.name}</h3>
+              <p className="text-muted mt-1 leading-snug">{profile.role}</p>
+            </div>
           </div>
-          <div className="px-2 pt-5 pb-2">
-            <h3 className="font-mono text-2xl font-bold">{profile.name}</h3>
-            <p className="text-muted mt-1">{profile.role}</p>
-            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Compétences">
+          <div className="pt-6">
+            <ul className="flex flex-wrap gap-2" aria-label="Compétences">
               {profile.tags.map((t) => (
                 <li
                   key={t}
