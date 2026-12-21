@@ -13,7 +13,6 @@ export const stack = [
   "C# · .NET",
   "PostgreSQL",
   "Docker",
-  "Kubernetes",
   "Keycloak",
   "GitHub Actions",
   "SonarQube",
