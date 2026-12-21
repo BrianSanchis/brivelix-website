@@ -6,9 +6,9 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export function Pricing() {
   const { hosting } = pricingSection;
   return (
-    <section id="tarifs" aria-labelledby="tarifs-title" className="container-site py-[60px]">
+    <section id="offres" aria-labelledby="offres-title" className="container-site py-[60px]">
       <SectionHeading
-        id="tarifs-title"
+        id="offres-title"
         eyebrow={pricingSection.eyebrow}
         title={pricingSection.title}
       >
@@ -64,6 +64,21 @@ export function Pricing() {
           </li>
         ))}
       </ul>
+
+      <div className="mt-8 flex flex-col gap-3 md:flex-row md:items-center">
+        <p className="shrink-0 font-medium">{pricingSection.included.label}</p>
+        <ul className="flex flex-wrap gap-2">
+          {pricingSection.included.items.map((item) => (
+            <li
+              key={item}
+              className="glass inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm text-white/90"
+            >
+              <CheckIcon width={16} height={16} className="shrink-0 text-[#A78BFA]" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <p className="text-muted mt-6 flex gap-3 text-[15px] leading-relaxed">
         <Icon name="info" width={20} height={20} className="text-lilac mt-0.5 shrink-0" />

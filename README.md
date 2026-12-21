@@ -67,7 +67,6 @@ docker run --rm -p 3000:3000 --env-file .env.local solvix
 | Contenu                                                                               | Fichier                                                                                                |
 | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Textes généraux, nav, hero, sécurité, contact, email, liens sociaux, délai de réponse | `content/site.ts`                                                                                      |
-| Services                                                                              | `content/services.ts`                                                                                  |
 | Méthode (4 étapes)                                                                    | `content/method.ts`                                                                                    |
 | Projets (cartes + captures)                                                           | `content/projects.ts` — captures dans `public/projects/…`                                              |
 | Stack                                                                                 | `content/stack.ts`                                                                                     |

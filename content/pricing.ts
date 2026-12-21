@@ -1,8 +1,18 @@
 /** Tarifs indicatifs (HT). Modifiez librement textes, prix et inclusions. */
 export const pricingSection = {
-  eyebrow: "Tarifs",
-  title: "Des prix clairs, avant même d’en parler.",
+  eyebrow: "Offres & tarifs",
+  title: "Ce que nous faisons, et combien ça coûte.",
   text: "Chaque projet est chiffré sur devis après un premier échange. Ces prix de départ vous donnent un ordre de grandeur.",
+  included: {
+    label: "Inclus dans chaque projet\u00A0:",
+    items: [
+      "Sécurité dès la conception",
+      "Déploiement automatisé (CI/CD)",
+      "Analyse SonarQube",
+      "Hébergement en Europe",
+      "Code source livré",
+    ],
+  },
   note: {
     strong: "Prix indicatifs.",
     text: " Le tarif final varie selon votre projet : périmètre, nombre de pages ou de fonctionnalités, intégrations et délais. Vous recevez un devis gratuit et détaillé après un premier échange.",
@@ -46,7 +56,7 @@ export const plans: Plan[] = [
   {
     title: "Site vitrine",
     text: "Pour présenter votre activité avec un site rapide, sur-mesure et à votre image.",
-    price: "1 500–5 000 €",
+    price: "500–1 000 €",
     features: [
       "Design sur-mesure, responsive",
       "Jusqu’à 5 pages ou one-page animé",
@@ -58,7 +68,7 @@ export const plans: Plan[] = [
   {
     title: "SaaS sur-mesure",
     text: "Votre application web pensée pour vos utilisateurs, sécurisée dès la conception et prête à évoluer.",
-    price: "dès 2 000 €",
+    price: "dès 2 500 €",
     features: [
       "Cadrage et maquettes",
       "Comptes, rôles et authentification",

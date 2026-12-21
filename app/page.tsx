@@ -8,7 +8,6 @@ import { Parcours } from "@/components/home/Parcours";
 import { Method } from "@/components/home/Method";
 import { Projects } from "@/components/home/Projects";
 import { Security } from "@/components/home/Security";
-import { Services } from "@/components/home/Services";
 import { Stack } from "@/components/home/Stack";
 
 export default function HomePage() {
@@ -17,11 +16,10 @@ export default function HomePage() {
       <Header />
       <main id="contenu">
         <Hero />
-        <Services />
+        <Pricing />
         <Security />
         <Method />
         <Quality />
-        <Pricing />
         <Projects />
         <Stack />
         <Parcours />
