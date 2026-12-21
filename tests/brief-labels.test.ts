@@ -5,10 +5,10 @@ import { emptyAnswers } from "@/lib/brief-schema";
 
 describe("briefToSections", () => {
   it("produit une section par étape avec des libellés lisibles", () => {
-    const sections = briefToSections({ ...emptyAnswers(), projectTypes: ["saas", "mvp"] });
+    const sections = briefToSections({ ...emptyAnswers(), projectTypes: ["saas", "cloud"] });
     expect(sections).toHaveLength(briefSteps.length);
     const type = sections.find((s) => s.title === "Type de projet");
-    expect(type?.rows[0].value).toBe("SaaS sur-mesure, MVP");
+    expect(type?.rows[0].value).toBe("SaaS sur-mesure, Cloud & DevOps");
   });
 
   it("affiche un tiret pour les réponses vides", () => {

@@ -117,7 +117,6 @@ export const briefSteps: BriefStep[] = [
           hint: "Présenter votre activité ou votre parcours",
         },
         { id: "saas", label: "SaaS sur-mesure", hint: "Une application web complète" },
-        { id: "mvp", label: "MVP", hint: "Valider une idée rapidement" },
         { id: "redesign", label: "Refonte / évolution", hint: "Améliorer un produit existant" },
         { id: "cloud", label: "Cloud & DevOps", hint: "CI/CD, conteneurs, hébergement" },
         {
@@ -197,7 +196,7 @@ export const briefSteps: BriefStep[] = [
     id: "fonctionnalites",
     short: "Fonctionnalités",
     title: "Quelles fonctionnalités clés ?",
-    help: "Plusieurs choix possibles.",
+    help: "Plusieurs choix possibles, ou «\u00A0Aucune\u00A0» pour un site vitrine ou un portfolio.",
     recap: "Fonctionnalités",
     choice: {
       name: "features",
@@ -216,6 +215,12 @@ export const briefSteps: BriefStep[] = [
         { id: "admin", label: "Back-office admin", hint: "Gérer contenus et utilisateurs" },
         { id: "notifications", label: "Notifications", hint: "Emails, SMS, push" },
         { id: "mobile", label: "Application mobile", hint: "iOS / Android" },
+        {
+          id: "none",
+          label: "Aucune",
+          hint: "Site vitrine ou portfolio",
+          exclusive: true,
+        },
       ],
     },
     fields: [
