@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { briefRequestSchema, MIN_FILL_TIME_MS } from "@/lib/brief-schema";
 import { sendBriefEmail } from "@/lib/email";
 import { getRateLimiter } from "@/lib/rate-limit";
+import { isSameOrigin } from "@/lib/same-origin";
 
 const MAX_BODY_BYTES = 32 * 1024;
 
@@ -15,8 +16,8 @@ const json = (body: unknown, status: number, headers?: HeadersInit) =>
 
 export async function POST(req: NextRequest) {
   // Refuse les requêtes cross-origin (le formulaire est servi par le même domaine).
-  const origin = req.headers.get("origin");
-  if (origin && origin !== req.nextUrl.origin) {
+  const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
+  if (!isSameOrigin(req.headers.get("origin"), host)) {
     return json({ error: "forbidden" }, 403);
   }
 
