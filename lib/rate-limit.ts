@@ -1,9 +1,9 @@
 /**
  * Rate limiting par clé (IP).
  *
- * Par défaut : stockage en mémoire. Suffisant en production avec un seul
- * conteneur (cas du déploiement Hetzner) ; remis à zéro à chaque redémarrage.
- * Avec plusieurs instances, branchez un store partagé (Redis, Upstash…) en
+ * Par défaut : stockage en mémoire, propre à chaque instance et remis à zéro à
+ * chaque redémarrage. Sur Vercel (plusieurs instances, démarrages à froid), ces
+ * limites sont donc indicatives : branchez un store partagé (Upstash Redis…) en
  * implémentant `RateLimiter` puis en l’exportant depuis `getRateLimiters()`.
  * Voir README.
  */
