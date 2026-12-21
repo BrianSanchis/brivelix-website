@@ -8,7 +8,7 @@ export const site = {
   title: "Brivelix — Studio de développement SaaS à Lyon",
   description:
     "Brivelix conçoit, code et fait grandir votre SaaS : applications web sur-mesure, MVP, cloud & DevOps et sécurité by design, pour startups et PME, depuis Lyon.",
-  email: "[VOTRE EMAIL]",
+  email: "brian.sanchis@icloud.com",
   linkedin: "https://www.linkedin.com/in/brian-sanchis-641201206/",
   github: "https://github.com/BrianSanchis",
   responseDelay: "[DÉLAI DE RÉPONSE]",

@@ -92,7 +92,6 @@ Typographie française : utilisez ` ` (espace insécable) avant `? ! : ;` et l�
 
 ## Checklist : à remplir avant la mise en ligne
 
-- [ ] `content/site.ts` : `email` → **[VOTRE EMAIL]**
 - [ ] `content/site.ts` : `responseDelay` → **[DÉLAI DE RÉPONSE]** (ex. « 48 h »)
 - [ ] `content/site.ts` : `url` ou `NEXT_PUBLIC_SITE_URL` → domaine définitif
 - [ ] `content/projects.ts` : 3 × **[CATÉGORIE]**, **[ANNÉE]**, **[NOM DU PROJET]**, **[Une phrase…]** + captures (`image`, `imageAlt`)
