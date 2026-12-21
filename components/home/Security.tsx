@@ -38,7 +38,7 @@ export function Security() {
         <EncryptionVideo />
         <div className="absolute inset-0 flex items-center justify-center">
           <Link
-            href="/demarrer"
+            href="/securite"
             className="group flex flex-col items-center gap-6 rounded-3xl focus-visible:outline-offset-8"
           >
             <Lock className="w-[110px] md:w-[150px]" />

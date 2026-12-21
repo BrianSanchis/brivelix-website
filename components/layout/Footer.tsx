@@ -13,6 +13,7 @@ export function Footer() {
   const links = [
     { label: "LinkedIn", href: site.linkedin, external: true },
     { label: "GitHub", href: site.github, external: true },
+    { label: "Sécurité", href: "/securite", external: false },
     { label: "Mentions légales", href: "/mentions-legales", external: false },
   ];
   return (
