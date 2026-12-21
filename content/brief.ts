@@ -111,11 +111,20 @@ export const briefSteps: BriefStep[] = [
       legend: "Type de projet",
       multiple: true,
       options: [
+        {
+          id: "website",
+          label: "Site vitrine / portfolio",
+          hint: "Présenter votre activité ou votre parcours",
+        },
         { id: "saas", label: "SaaS sur-mesure", hint: "Une application web complète" },
         { id: "mvp", label: "MVP", hint: "Valider une idée rapidement" },
         { id: "redesign", label: "Refonte / évolution", hint: "Améliorer un produit existant" },
         { id: "cloud", label: "Cloud & DevOps", hint: "CI/CD, conteneurs, hébergement" },
-        { id: "security", label: "Audit sécurité", hint: "Revue et durcissement" },
+        {
+          id: "dev-help",
+          label: "Aide au développement",
+          hint: "Débloquer ou faire avancer votre code",
+        },
       ],
     },
   },
