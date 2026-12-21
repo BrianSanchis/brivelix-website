@@ -4,7 +4,8 @@
  */
 export const site = {
   name: "Brivelix",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://brivelix.fr",
+  // `||` et non `??` : une variable vide (SITE_URL absente en CI) ne doit pas casser le build.
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://brivelix.fr",
   title: "Brivelix — Développement web et SaaS à Lyon",
   description:
     "Studio de développement web à Lyon\u00A0: SaaS sur mesure, sites vitrines et missions freelance. Sécurité dès la conception, hébergement en Europe.",
