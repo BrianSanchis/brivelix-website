@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { gradientSrc, logoSrc } from "@/lib/og-assets";
 
-export const alt = "Solvix — Studio de développement SaaS à Lyon";
+export const alt = "Brivelix — Studio de développement SaaS à Lyon";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -37,7 +37,7 @@ export default async function OpengraphImage() {
       >
         {}
         <img src={logoSrc} width={175} height={175} alt="" />
-        <div style={{ fontSize: 54, fontWeight: 700, color: "#F1EDFF" }}>Solvix</div>
+        <div style={{ fontSize: 54, fontWeight: 700, color: "#F1EDFF" }}>Brivelix</div>
       </div>
       <div style={{ display: "flex", flexDirection: "column", maxWidth: 560 }}>
         <div style={{ fontSize: 24, color: "#C4B5FD", letterSpacing: 3 }}>STUDIO SAAS · LYON</div>

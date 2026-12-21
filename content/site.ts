@@ -3,11 +3,11 @@
  * Typographie française : espace insécable ( ) avant ? ! : ; et apostrophes typographiques (’).
  */
 export const site = {
-  name: "Solvix",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://solvix.fr",
-  title: "Solvix — Studio de développement SaaS à Lyon",
+  name: "Brivelix",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://brivelix.fr",
+  title: "Brivelix — Studio de développement SaaS à Lyon",
   description:
-    "Solvix conçoit, code et fait grandir votre SaaS : applications web sur-mesure, MVP, cloud & DevOps et sécurité by design, pour startups et PME, depuis Lyon.",
+    "Brivelix conçoit, code et fait grandir votre SaaS : applications web sur-mesure, MVP, cloud & DevOps et sécurité by design, pour startups et PME, depuis Lyon.",
   email: "[VOTRE EMAIL]",
   linkedin: "https://www.linkedin.com/in/brian-sanchis-641201206/",
   github: "[LIEN GITHUB]",
@@ -31,7 +31,7 @@ export const hero = {
   badge: "Studio de développement SaaS · Lyon",
   titleStart: "On conçoit, code et fait grandir ",
   titleHighlight: "votre SaaS.",
-  text: "Solvix accompagne startups et PME de l’idée au produit en production : applications web sur-mesure, API robustes, infrastructure cloud et sécurité pensée dès la première ligne de code.",
+  text: "Brivelix accompagne startups et PME de l’idée au produit en production : applications web sur-mesure, API robustes, infrastructure cloud et sécurité pensée dès la première ligne de code.",
   primary: "Parlons de votre projet",
   secondary: "Voir nos réalisations",
 } as const;

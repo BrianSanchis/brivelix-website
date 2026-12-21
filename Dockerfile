@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# Image de production Solvix : build multi-étapes, exécution non-root.
+# Image de production Brivelix : build multi-étapes, exécution non-root.
 
 ARG NODE_VERSION=24-alpine
 
@@ -14,7 +14,7 @@ FROM node:${NODE_VERSION} AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 # URL publique : intégrée au build (sitemap, Open Graph, métadonnées).
-ARG NEXT_PUBLIC_SITE_URL=https://solvix.fr
+ARG NEXT_PUBLIC_SITE_URL=https://brivelix.fr
 ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .

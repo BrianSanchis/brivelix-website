@@ -1,10 +1,10 @@
 import type { SVGProps } from "react";
 
 /**
- * Logo Solvix (vectoriel, source : public/solvix-mark.svg).
+ * Logo Brivelix (vectoriel, source : public/brivelix-mark.svg).
  * Composant sans hook : utilisable dans les pages ET dans les images générées par next/og.
  */
-export function SolvixMark(props: SVGProps<SVGSVGElement>) {
+export function BrivelixMark(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 99 99" fill="none" aria-hidden focusable={false} {...props}>
       <g opacity="0.84">

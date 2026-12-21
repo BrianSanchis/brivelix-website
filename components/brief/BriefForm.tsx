@@ -12,7 +12,7 @@ import { OptionGrid } from "./OptionGrid";
 
 type Status = "idle" | "sending" | "success" | "error";
 
-const STORAGE_KEY = "solvix-brief";
+const STORAGE_KEY = "brivelix-brief";
 const QUESTION_COUNT = briefSteps.length;
 const RECAP_INDEX = QUESTION_COUNT;
 const CONSENT = "consent";

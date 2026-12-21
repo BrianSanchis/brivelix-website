@@ -346,7 +346,7 @@ export const briefCopy = {
     edit: "Modifier",
     empty: "—",
     consent:
-      "J’accepte que Solvix utilise ces informations pour me recontacter au sujet de mon projet. Elles ne sont ni revendues ni partagées.",
+      "J’accepte que Brivelix utilise ces informations pour me recontacter au sujet de mon projet. Elles ne sont ni revendues ni partagées.",
     privacy: "Politique de confidentialité",
     privacyHref: "/mentions-legales#donnees-personnelles",
   },

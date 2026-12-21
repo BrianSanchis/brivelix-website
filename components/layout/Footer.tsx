@@ -21,7 +21,7 @@ export function Footer() {
       <div className="container-site flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
         <Logo />
         <p className="text-sm text-white/70">
-          © <CurrentYear /> Solvix · Développement SaaS · Lyon
+          © <CurrentYear /> Brivelix · Développement SaaS · Lyon
         </p>
         <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
           {links.map((l) => (

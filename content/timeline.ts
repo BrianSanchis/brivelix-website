@@ -3,7 +3,7 @@ import { site } from "./site";
 export const parcoursSection = {
   eyebrow: "Parcours",
   title: "Un développeur qui pense sécurité.",
-  text: "J’ai fondé Solvix avec une conviction : un bon SaaS est un SaaS auquel on peut faire confiance. Mon parcours mêle développement logiciel et sécurité opérationnelle. Je construis vos produits en sachant comment on les attaque, et comment on les défend.",
+  text: "J’ai fondé Brivelix avec une conviction : un bon SaaS est un SaaS auquel on peut faire confiance. Mon parcours mêle développement logiciel et sécurité opérationnelle. Je construis vos produits en sachant comment on les attaque, et comment on les défend.",
 } as const;
 
 export const profile = {
@@ -21,7 +21,7 @@ export const profile = {
 export const timeline: { date: string; title: string; text: string }[] = [
   {
     date: "Aujourd’hui",
-    title: "Fondateur de Solvix",
+    title: "Fondateur de Brivelix",
     text: "Conception et développement de SaaS pour startups et PME, de l’idée à la mise en production.",
   },
   {

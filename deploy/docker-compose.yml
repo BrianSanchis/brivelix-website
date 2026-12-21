@@ -1,9 +1,9 @@
-# Production sur le VPS Hetzner (/opt/solvix). Voir docs/deploiement-hetzner.md.
-# Variables lues dans /opt/solvix/.env : DOMAIN, IMAGE, RESEND_API_KEY, BRIEF_TO_EMAIL, BRIEF_FROM_EMAIL.
+# Production sur le VPS Hetzner (/opt/brivelix). Voir docs/deploiement-hetzner.md.
+# Variables lues dans /opt/brivelix/.env : DOMAIN, IMAGE, RESEND_API_KEY, BRIEF_TO_EMAIL, BRIEF_FROM_EMAIL.
 
 services:
   web:
-    image: ${IMAGE:-ghcr.io/OWNER/solvix:latest}
+    image: ${IMAGE:-ghcr.io/OWNER/brivelix:latest}
     restart: unless-stopped
     env_file: .env
     environment:

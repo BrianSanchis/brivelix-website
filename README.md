@@ -1,6 +1,6 @@
-# Solvix — site vitrine
+# Brivelix — site vitrine
 
-Site vitrine du studio Solvix : page d’accueil one-page (`/`), approche sécurité (`/securite`), questionnaire « Démarrer un projet » (`/demarrer`) et mentions légales (`/mentions-legales`).
+Site vitrine du studio Brivelix : page d’accueil one-page (`/`), approche sécurité (`/securite`), questionnaire « Démarrer un projet » (`/demarrer`) et mentions légales (`/mentions-legales`).
 
 **Stack** : Next.js 16 (App Router, Cache Components, sortie standalone) · TypeScript strict · Tailwind CSS 4 · zod · Resend. Polices JetBrains Mono + Inter via `next/font`.
 
@@ -49,8 +49,8 @@ Le site est construit en **image Docker** (`output: "standalone"`, utilisateur n
 Tester l’image en local :
 
 ```bash
-docker build -t solvix .
-docker run --rm -p 3000:3000 --env-file .env.local solvix
+docker build -t brivelix .
+docker run --rm -p 3000:3000 --env-file .env.local brivelix
 ```
 
 ### Rate limiting
@@ -64,18 +64,18 @@ docker run --rm -p 3000:3000 --env-file .env.local solvix
 
 ## Où modifier quoi
 
-| Contenu                                                                               | Fichier                                                                                                |
-| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Textes généraux, nav, hero, sécurité, contact, email, liens sociaux, délai de réponse | `content/site.ts`                                                                                      |
-| Méthode (4 étapes)                                                                    | `content/method.ts`                                                                                    |
-| Projets (cartes + captures)                                                           | `content/projects.ts` — captures dans `public/projects/…`                                              |
-| Stack                                                                                 | `content/stack.ts`                                                                                     |
-| Parcours (profil + frise)                                                             | `content/timeline.ts` — photo dans `public/brian.jpg`                                                  |
-| Questionnaire : étapes, questions, options, champs, budgets, messages                 | `content/brief.ts`                                                                                     |
-| Mentions légales                                                                      | `app/mentions-legales/page.tsx`                                                                        |
-| Section Sécurité : cadenas et sphère chiffrée                                         | `public/LockTop.png`, `public/LockMain.png`, `public/encryption.webm`                                  |
-| Couleurs, effets (gloss, glass, grain…)                                               | `app/globals.css`                                                                                      |
-| Logo, dégradé, grain                                                                  | `public/solvix-mark.svg` (+ `components/ui/SolvixMark.tsx`), `public/gradient.jpg`, `public/grain.png` |
+| Contenu                                                                               | Fichier                                                                                                    |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Textes généraux, nav, hero, sécurité, contact, email, liens sociaux, délai de réponse | `content/site.ts`                                                                                          |
+| Méthode (4 étapes)                                                                    | `content/method.ts`                                                                                        |
+| Projets (cartes + captures)                                                           | `content/projects.ts` — captures dans `public/projects/…`                                                  |
+| Stack                                                                                 | `content/stack.ts`                                                                                         |
+| Parcours (profil + frise)                                                             | `content/timeline.ts` — photo dans `public/brian.jpg`                                                      |
+| Questionnaire : étapes, questions, options, champs, budgets, messages                 | `content/brief.ts`                                                                                         |
+| Mentions légales                                                                      | `app/mentions-legales/page.tsx`                                                                            |
+| Section Sécurité : cadenas et sphère chiffrée                                         | `public/LockTop.png`, `public/LockMain.png`, `public/encryption.webm`                                      |
+| Couleurs, effets (gloss, glass, grain…)                                               | `app/globals.css`                                                                                          |
+| Logo, dégradé, grain                                                                  | `public/brivelix-mark.svg` (+ `components/ui/BrivelixMark.tsx`), `public/gradient.jpg`, `public/grain.png` |
 
 Le questionnaire est **piloté par la configuration** : ajouter une étape, un champ ou une option dans `content/brief.ts` met à jour automatiquement l’affichage, la validation (client et serveur), le récapitulatif et l’email. Gardez les `name` / `id` uniques.
 
@@ -103,5 +103,5 @@ Typographie française : utilisez ` ` (espace insécable) avant `? ! : ;` et l�
 - [ ] `app/mentions-legales/page.tsx` : **[RAISON SOCIALE]**, **[FORME JURIDIQUE]**, **[CAPITAL]**, **[ADRESSE]**, **[NUMÉRO RCS]**, **[SIRET]**, **[NUMÉRO TVA]**, **[NOM DU DIRECTEUR DE LA PUBLICATION]**, **[DURÉE DE CONSERVATION À PRÉCISER]**
 - [ ] `content/pricing.ts` : **[MENTION TVA]** (ex. « TVA non applicable, art. 293 B du CGI »)
 - [ ] `sonar-project.properties` : **[ORGANISATION SONARCLOUD]**, **[CLE DU PROJET SONARCLOUD]**
-- [ ] Serveur : `/opt/solvix/.env` (`DOMAIN`, `IMAGE`, `RESEND_API_KEY`, `BRIEF_TO_EMAIL`, `BRIEF_FROM_EMAIL`)
+- [ ] Serveur : `/opt/brivelix/.env` (`DOMAIN`, `IMAGE`, `RESEND_API_KEY`, `BRIEF_TO_EMAIL`, `BRIEF_FROM_EMAIL`)
 - [ ] GitHub : secrets `HETZNER_HOST`, `HETZNER_USER`, `HETZNER_SSH_KEY`, `HETZNER_KNOWN_HOSTS`, `SONAR_TOKEN` et variable `SITE_URL`

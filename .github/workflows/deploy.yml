@@ -78,4 +78,4 @@ jobs:
           USER: ${{ secrets.HETZNER_USER }}
         run: |
           ssh -o StrictHostKeyChecking=yes "$USER@$HOST" \
-            'cd /opt/solvix && docker compose pull web && docker compose up -d --remove-orphans && docker image prune -f'
+            'cd /opt/brivelix && docker compose pull web && docker compose up -d --remove-orphans && docker image prune -f'

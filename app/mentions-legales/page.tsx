@@ -30,7 +30,7 @@ const sections: { id?: string; title: string; body: string }[] = [
   },
   {
     title: "Propriété intellectuelle",
-    body: "L’ensemble des contenus de ce site (textes, visuels, logo) est la propriété de Solvix, sauf mention contraire. Toute reproduction sans autorisation est interdite.",
+    body: "L’ensemble des contenus de ce site (textes, visuels, logo) est la propriété de Brivelix, sauf mention contraire. Toute reproduction sans autorisation est interdite.",
   },
 ];
 

@@ -113,7 +113,7 @@ adduser --disabled-password --gecos "" deploy
 usermod -aG docker deploy          # ⚠️ équivalent root : clé dédiée, utilisée par la CI uniquement
 install -d -m 700 -o deploy -g deploy /home/deploy/.ssh
 # collez la clé publique de déploiement dans /home/deploy/.ssh/authorized_keys (chmod 600)
-install -d -o deploy -g deploy /opt/solvix
+install -d -o deploy -g deploy /opt/brivelix
 ```
 
 Journaux Docker limités : `/etc/docker/daemon.json`
@@ -132,20 +132,20 @@ systemctl restart docker
 
 ## 5. Fichiers sur le serveur
 
-En tant que `deploy`, dans `/opt/solvix` :
+En tant que `deploy`, dans `/opt/brivelix` :
 
 ```bash
-scp deploy/docker-compose.yml deploy/Caddyfile deploy@SERVEUR:/opt/solvix/
+scp deploy/docker-compose.yml deploy/Caddyfile deploy@SERVEUR:/opt/brivelix/
 ```
 
-`/opt/solvix/.env` (`chmod 600`) — voir `.env.example` :
+`/opt/brivelix/.env` (`chmod 600`) — voir `.env.example` :
 
 ```
 DOMAIN=votre-domaine.fr
-IMAGE=ghcr.io/votre-compte/solvix:latest
+IMAGE=ghcr.io/votre-compte/brivelix:latest
 RESEND_API_KEY=re_...
 BRIEF_TO_EMAIL=contact@votre-domaine.fr
-BRIEF_FROM_EMAIL=Solvix <brief@votre-domaine.fr>
+BRIEF_FROM_EMAIL=Brivelix <brief@votre-domaine.fr>
 ```
 
 Si le paquet GHCR est **privé**, connectez le serveur au registre avec un token GitHub (_fine-grained_, permission `read:packages` uniquement) :
@@ -165,24 +165,24 @@ docker compose ps && docker compose logs -f caddy   # le certificat est obtenu e
 
 _Settings › Secrets and variables › Actions_ :
 
-| Nom                   | Type     | Valeur                                                                                  |
-| --------------------- | -------- | --------------------------------------------------------------------------------------- |
-| `HETZNER_HOST`        | secret   | IP ou nom du serveur                                                                    |
-| `HETZNER_USER`        | secret   | `deploy`                                                                                |
-| `HETZNER_SSH_KEY`     | secret   | clé **privée** ed25519 dédiée au déploiement (`ssh-keygen -t ed25519 -C deploy-solvix`) |
-| `HETZNER_KNOWN_HOSTS` | secret   | sortie de `ssh-keyscan -t ed25519 SERVEUR` (vérifiez l’empreinte !)                     |
-| `SONAR_TOKEN`         | secret   | jeton SonarCloud (analyse sautée s’il est absent)                                       |
-| `SITE_URL`            | variable | `https://votre-domaine.fr`                                                              |
+| Nom                   | Type     | Valeur                                                                                    |
+| --------------------- | -------- | ----------------------------------------------------------------------------------------- |
+| `HETZNER_HOST`        | secret   | IP ou nom du serveur                                                                      |
+| `HETZNER_USER`        | secret   | `deploy`                                                                                  |
+| `HETZNER_SSH_KEY`     | secret   | clé **privée** ed25519 dédiée au déploiement (`ssh-keygen -t ed25519 -C deploy-brivelix`) |
+| `HETZNER_KNOWN_HOSTS` | secret   | sortie de `ssh-keyscan -t ed25519 SERVEUR` (vérifiez l’empreinte !)                       |
+| `SONAR_TOKEN`         | secret   | jeton SonarCloud (analyse sautée s’il est absent)                                         |
+| `SITE_URL`            | variable | `https://votre-domaine.fr`                                                                |
 
 Créez aussi l’environnement **production** (_Settings › Environments_) : vous pouvez y exiger une validation manuelle avant chaque déploiement.
 
 ## 7. Exploitation
 
-| Action                | Commande                                                           |
-| --------------------- | ------------------------------------------------------------------ |
-| Voir l’état           | `docker compose ps`                                                |
-| Journaux              | `docker compose logs -f web`                                       |
-| Revenir à une version | `IMAGE=ghcr.io/votre-compte/solvix:<sha> docker compose up -d web` |
-| Redéployer à la main  | onglet _Actions › Deploy › Run workflow_                           |
+| Action                | Commande                                                             |
+| --------------------- | -------------------------------------------------------------------- |
+| Voir l’état           | `docker compose ps`                                                  |
+| Journaux              | `docker compose logs -f web`                                         |
+| Revenir à une version | `IMAGE=ghcr.io/votre-compte/brivelix:<sha> docker compose up -d web` |
+| Redéployer à la main  | onglet _Actions › Deploy › Run workflow_                             |
 
 Le rate limiting du formulaire est en mémoire : adapté à un seul conteneur `web`. Si vous en lancez plusieurs, branchez Redis (voir `lib/rate-limit.ts`).

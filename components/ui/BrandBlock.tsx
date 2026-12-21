@@ -1,6 +1,6 @@
-import { SolvixMark } from "./SolvixMark";
+import { BrivelixMark } from "./BrivelixMark";
 
-/** Bloc carré de marque : logo + « Solvix » sur le dégradé granuleux. */
+/** Bloc carré de marque : logo + « Brivelix » sur le dégradé granuleux. */
 export function BrandBlock() {
   return (
     <div className="relative mx-auto w-full max-w-[380px]">
@@ -11,9 +11,9 @@ export function BrandBlock() {
       />
       <div className="animate-float">
         <div className="brand-bg grain gloss flex aspect-square w-full flex-col items-center justify-center gap-4 rounded-[88px] border border-white/30 shadow-[0_40px_90px_rgba(88,28,135,0.6)]">
-          <SolvixMark className="aspect-square h-auto w-[46%]" />
+          <BrivelixMark className="aspect-square h-auto w-[46%]" />
           <span className="font-mono text-[clamp(40px,12vw,54px)] leading-none font-bold text-[#F1EDFF]">
-            Solvix
+            Brivelix
           </span>
         </div>
       </div>

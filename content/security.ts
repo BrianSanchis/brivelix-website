@@ -5,7 +5,7 @@ export const securityPage = {
   meta: {
     title: "Notre approche sécurité",
     description:
-      "Secure by design, défense en profondeur, moindre privilège : comment Solvix sécurise votre SaaS, de la conception à la production, avec un hébergement en Europe.",
+      "Secure by design, défense en profondeur, moindre privilège : comment Brivelix sécurise votre SaaS, de la conception à la production, avec un hébergement en Europe.",
   },
   hero: {
     eyebrow: "Notre approche sécurité",
