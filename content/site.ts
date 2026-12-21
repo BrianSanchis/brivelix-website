@@ -18,6 +18,7 @@ export const nav = [
   { label: "Services", href: "/#services" },
   { label: "Sécurité", href: "/#securite" },
   { label: "Méthode", href: "/#methode" },
+  { label: "Tarifs", href: "/#tarifs" },
   { label: "Projets", href: "/#projets" },
   { label: "Stack", href: "/#stack" },
   { label: "Parcours", href: "/#parcours" },

@@ -1,11 +1,11 @@
-export type ServiceIcon = "screen" | "bolt" | "cloud" | "shield";
+import type { IconName } from "@/components/ui/Icons";
 
 export const servicesSection = {
   eyebrow: "Services",
   title: "Tout ce qu’il faut pour lancer un SaaS solide.",
 } as const;
 
-export const services: { title: string; text: string; icon: ServiceIcon }[] = [
+export const services: { title: string; text: string; icon: IconName }[] = [
   {
     title: "SaaS sur-mesure",
     text: "Applications web multi-tenant, tableaux de bord, espaces clients et back-offices, pensés pour vos utilisateurs.",

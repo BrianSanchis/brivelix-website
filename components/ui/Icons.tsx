@@ -1,5 +1,4 @@
 import type { SVGProps } from "react";
-import type { ServiceIcon as ServiceIconName } from "@/content/services";
 
 const base = {
   width: 24,
@@ -16,7 +15,24 @@ const base = {
 
 type P = SVGProps<SVGSVGElement>;
 
-const paths: Record<ServiceIconName, React.ReactNode> = {
+export type IconName =
+  | "screen"
+  | "bolt"
+  | "cloud"
+  | "shield"
+  | "gauge"
+  | "flask"
+  | "review"
+  | "package"
+  | "info"
+  | "lock"
+  | "layers"
+  | "key"
+  | "server"
+  | "activity"
+  | "file";
+
+const paths: Record<IconName, React.ReactNode> = {
   screen: (
     <>
       <rect x="2" y="3" width="20" height="14" rx="2" />
@@ -31,9 +47,72 @@ const paths: Record<ServiceIconName, React.ReactNode> = {
       <path d="m9 12 2 2 4-4" />
     </>
   ),
+  gauge: (
+    <>
+      <path d="m12 14 4-4" />
+      <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+    </>
+  ),
+  flask: (
+    <>
+      <path d="M9 3h6M10 3v6.5L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9.5V3" />
+      <path d="M7.5 15h9" />
+    </>
+  ),
+  review: (
+    <>
+      <circle cx="6" cy="6" r="3" />
+      <circle cx="18" cy="18" r="3" />
+      <path d="M6 9v12M13 6h3a2 2 0 0 1 2 2v7" />
+    </>
+  ),
+  package: (
+    <>
+      <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+      <path d="M12 22V12M3.3 7 12 12l8.7-5" />
+    </>
+  ),
+  info: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 16v-4M12 8h.01" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="3" y="11" width="18" height="11" rx="2" />
+      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+    </>
+  ),
+  layers: (
+    <>
+      <path d="m12 2 10 5-10 5L2 7z" />
+      <path d="m2 17 10 5 10-5M2 12l10 5 10-5" />
+    </>
+  ),
+  key: (
+    <>
+      <circle cx="7.5" cy="15.5" r="5.5" />
+      <path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3" />
+    </>
+  ),
+  server: (
+    <>
+      <rect x="2" y="2" width="20" height="8" rx="2" />
+      <rect x="2" y="14" width="20" height="8" rx="2" />
+      <path d="M6 6h.01M6 18h.01" />
+    </>
+  ),
+  activity: <path d="M22 12h-4l-3 9L9 3l-3 9H2" />,
+  file: (
+    <>
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+      <path d="M14 2v5h5M9 13h6M9 17h6" />
+    </>
+  ),
 };
 
-export function ServiceIcon({ name, ...props }: P & { name: ServiceIconName }) {
+export function Icon({ name, ...props }: P & { name: IconName }) {
   return (
     <svg {...base} {...props}>
       {paths[name]}

@@ -47,7 +47,7 @@ export function MobileMenu() {
       if (rootRef.current && !rootRef.current.contains(e.target as Node)) close(false);
     };
     const onResize = () => {
-      if (window.matchMedia("(min-width: 700px)").matches) close(false);
+      if (window.matchMedia("(min-width: 1080px)").matches) close(false);
     };
 
     document.addEventListener("keydown", onKey);

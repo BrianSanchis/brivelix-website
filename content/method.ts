@@ -17,7 +17,7 @@ export const steps: { number: string; title: string; text: string }[] = [
   {
     number: "03",
     title: "Développement",
-    text: "Sprints courts, démos régulières et code testé, déployé en continu.",
+    text: "Sprints courts, démos régulières, code testé et analysé par SonarQube, déployé en continu.",
   },
   {
     number: "04",

@@ -16,4 +16,6 @@ export const stack = [
   "Kubernetes",
   "Keycloak",
   "GitHub Actions",
+  "SonarQube",
+  "Hetzner Cloud",
 ] as const;
