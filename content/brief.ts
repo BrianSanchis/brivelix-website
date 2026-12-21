@@ -122,8 +122,8 @@ export const briefSteps: BriefStep[] = [
         { id: "cloud", label: "Cloud & DevOps", hint: "CI/CD, conteneurs, hébergement" },
         {
           id: "dev-help",
-          label: "Aide au développement",
-          hint: "Débloquer ou faire avancer votre code",
+          label: "Mission freelance",
+          hint: "Un développeur en renfort, au TJM",
         },
       ],
     },

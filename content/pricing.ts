@@ -80,16 +80,15 @@ export const plans: Plan[] = [
     badge: "Notre cœur de métier",
   },
   {
-    title: "Aide au développement",
-    text: "Vous avez déjà un projet ? J’interviens sur votre code pour débloquer, corriger ou faire avancer une fonctionnalité.",
-    price: "dès 300 €",
-    unit: "/ jour",
+    title: "Mission freelance",
+    text: "Besoin d’un développeur en renfort\u00A0? J’interviens en freelance sur votre code pour débloquer, corriger ou livrer une fonctionnalité.",
+    price: "TJM 300\u00A0€",
     features: [
-      "Correction de bugs et dette technique",
-      "Nouvelles fonctionnalités, front ou back",
+      "Renfort ponctuel ou mission de plusieurs semaines",
+      "Front et back\u00A0: TypeScript, Java, C#",
       "Revue de code et bonnes pratiques de sécurité",
-      "À la demi-journée ou à la journée, à distance",
+      "À distance ou sur site à Lyon",
     ],
-    cta: { label: "Demander un devis", href: "/demarrer" },
+    cta: { label: "Me contacter", href: "/demarrer" },
   },
 ];

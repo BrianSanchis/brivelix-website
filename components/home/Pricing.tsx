@@ -55,7 +55,7 @@ export function Pricing() {
             </ul>
             <Link
               href={plan.cta.href}
-              className={`btn gloss mt-auto w-full ${
+              className={`btn gloss mt-auto w-full px-4 whitespace-nowrap ${
                 plan.featured ? "btn-white" : "btn-glass glass"
               }`}
             >
